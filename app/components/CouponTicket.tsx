@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BANNER_COUPON_CODE, BANNER_DISCOUNT_AMOUNT } from "@/app/lib/site-promo";
+import { BANNER_COUPON_CODE, BANNER_DISCOUNT_AMOUNT, PROMO_CODE_EXPIRES_IN } from "@/app/lib/site-promo";
 
 /**
  * Ticket-style coupon card with site banner discount and copy button (not shown site-wide).
@@ -33,7 +33,7 @@ export default function CouponTicket() {
         <div className="flex-1 min-w-0 flex flex-col gap-0.5">
           <span className="text-[#111111] font-bold text-lg">${BANNER_DISCOUNT_AMOUNT} OFF</span>
           <span className="text-[#111111] text-sm">Coupon Code &quot;{code}&quot;</span>
-          <span className="text-[#111111]/80 text-xs">Black Friday · Expires today at 4:00 PM EST</span>
+          <span className="text-[#111111]/80 text-xs">Black Friday · Expires {PROMO_CODE_EXPIRES_IN}</span>
         </div>
         <button
           onClick={handleCopy}

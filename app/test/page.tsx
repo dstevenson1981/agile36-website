@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BADGES } from "@/app/combo-courses/data";
-import PracticeTestHeroCollage from "./PracticeTestHeroCollage";
 import { TRUSTED_BY_LOGOS } from "@/app/lib/trusted-by-logos";
 
 type PracticeTest = {
@@ -321,88 +320,32 @@ export default function TestPage() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-black text-[#111111]">
-      {/* Hero */}
-      <section className="relative w-full px-4 pb-16 pt-12 sm:px-6 md:pb-20 md:pt-16 lg:px-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(217,119,6,0.12),_transparent_50%),radial-gradient(ellipse_at_bottom_left,_rgba(17, 17, 17,0.08),_transparent_45%)]"
-        />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-          <motion.div initial="hidden" animate="show" variants={stagger}>
-            <motion.div variants={fadeUp} className="mb-6 flex items-center gap-2 text-sm text-[#64748b]">
-              <Link href="/" className="hover:text-[#111111]">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-[#334155]">Practice Tests</span>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="mb-3 inline-block">
-              <span className="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-                <span className="text-[#B8860B]">Practice first.</span>{" "}
-                <span className="text-[#111111]">Certify with confidence.</span>
-              </span>
-              <svg viewBox="0 0 220 10" className="mt-1 h-2.5 w-56 text-[#B8860B]" fill="none" aria-hidden>
-                <path
-                  d="M3 7c40-5 80-5 107-3 32 2 70 2 107-2"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </motion.div>
-
-            <motion.h1
-              variants={fadeUp}
-              className="mb-5 text-4xl font-normal leading-[1.08] text-[#111111] md:text-5xl"
-              style={{ letterSpacing: "-0.03em" }}
-            >
-              Free SAFe® practice tests that mirror the real exam
-            </motion.h1>
-            <motion.p variants={fadeUp} className="mb-7 max-w-xl text-lg leading-relaxed text-[#475569]">
-              Exam-style questions with clear explanations — built to raise confidence before certification day.
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="mb-8 flex flex-wrap items-center gap-3">
-              <div className="flex gap-0.5" aria-hidden>
-                {[...Array(5)].map((_, i) => (
-                  <svg key={i} className="h-4 w-4 text-[#B8860B]" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              <span className="text-sm text-[#64748b]">
-                <span className="font-semibold text-[#111111]">4.9/5</span> · 2,500+ learner reviews
-              </span>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
-              <a
-                href="#practice-catalog"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#111111]/25 bg-white/70 px-7 py-3.5 font-medium text-[#111111] shadow-sm backdrop-blur transition hover:bg-[#111111] hover:text-white"
-              >
-                Browse Practice Tests
-              </a>
-              <Link
-                href="/courses"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-7 py-3.5 font-medium text-white shadow-lg shadow-[#111111]/20 transition hover:bg-[#000000]"
-              >
-                View Live Courses
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
+      <section className="w-full border-b border-[#EAEAEA] px-4 py-12 sm:px-6 md:py-16 lg:px-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-[#B8860B]">Practice tests</p>
+          <h1
+            className="max-w-3xl text-3xl font-normal leading-tight text-[#111111] sm:text-4xl md:text-5xl"
+            style={{ letterSpacing: "-0.03em" }}
           >
-            <PracticeTestHeroCollage />
-          </motion.div>
+            Free SAFe® practice tests that mirror the real exam
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
+            Exam-style questions with clear explanations, so you can check yourself before certification day.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#practice-catalog"
+              className="inline-flex items-center justify-center rounded-lg bg-[#111111] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#000000]"
+            >
+              Browse Practice Tests
+            </a>
+            <Link
+              href="/courses"
+              className="liquid-glass inline-flex items-center justify-center rounded-lg border border-[#111111]/20 px-6 py-3 text-sm font-medium text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+            >
+              View live courses
+            </Link>
+          </div>
         </div>
       </section>
 

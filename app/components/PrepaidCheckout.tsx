@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { payLaterOffer } from "@/app/lib/pay-later";
-import { BANNER_COUPON_CODE, BANNER_DISCOUNT_AMOUNT, isSitePromoActive } from "@/app/lib/site-promo";
+import { BANNER_COUPON_CODE, BANNER_DISCOUNT_AMOUNT, PROMO_CODE_EXPIRES_IN, isSitePromoActive } from "@/app/lib/site-promo";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -169,7 +169,7 @@ function PayLaterForm() {
       </p>
       {saleOn ? (
         <p className="mt-3 text-sm text-[#374151]">
-          Black Friday: enter {BANNER_COUPON_CODE} for {money(BANNER_DISCOUNT_AMOUNT)} off. The code ends today at 4:00 PM EST.
+          Black Friday: enter {BANNER_COUPON_CODE} for {money(BANNER_DISCOUNT_AMOUNT)} off. The code ends {PROMO_CODE_EXPIRES_IN}.
         </p>
       ) : null}
 

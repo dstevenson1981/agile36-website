@@ -72,7 +72,7 @@ export function discountAnswer(content: CatalogLandingContent): string {
     const finalPrice = price.current - BANNER_DISCOUNT_AMOUNT;
     combined = ` The listed price is $${price.current.toLocaleString("en-US")}. With the $${BANNER_DISCOUNT_AMOUNT} code applied, that is $${finalPrice.toLocaleString("en-US")}.`;
   }
-  return `Agile36 offers $${BANNER_DISCOUNT_AMOUNT} off ${name} for Black Friday. Enter your email in the banner to get the code, then apply it at checkout. The offer ends at 4:00 PM EST on November 27, 2026.${combined}${through}`;
+  return `Agile36 offers $${BANNER_DISCOUNT_AMOUNT} off ${name} for Black Friday. Enter your email in the banner to get the code, then apply it at checkout. The offer ends at midnight EST on November 29, 2026.${combined}${through}`;
 }
 
 function examFacts(content: CatalogLandingContent) {
