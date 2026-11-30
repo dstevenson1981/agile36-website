@@ -1,4 +1,4 @@
-/** Black Friday banner — subscribe to reveal 150OFF. Ends at midnight EST at the end of Nov 29, 2026. */
+/** Black Friday banner — subscribe to reveal 150OFF. Ends at midnight EST at the end of Nov 30, 2026. */
 
 export const BANNER_COUPON_CODE = "150OFF";
 
@@ -9,12 +9,12 @@ export const PROMO_UNLOCK_EVENT = "agile36-promo-unlocked";
 /** Dollar amount shown in the banner, course price, and checkout clip UI. */
 export const BANNER_DISCOUNT_AMOUNT = 150;
 
-/** Midnight Eastern at the end of Sunday, November 29, 2026 (12:00 AM Monday). */
-export const PROMO_ENDS_AT_ISO = "2026-11-30T00:00:00-05:00";
+/** Midnight Eastern at the end of Monday, November 30, 2026 (12:00 AM Tuesday). */
+export const PROMO_ENDS_AT_ISO = "2026-12-01T00:00:00-05:00";
 export const PROMO_ENDS_AT_MS = Date.parse(PROMO_ENDS_AT_ISO);
 
 /** Shown next to the offer. Checkout enforces the same end on 150OFF. */
-export const PROMO_CODE_EXPIRES_IN = "Sunday, November 29 at midnight EST";
+export const PROMO_CODE_EXPIRES_IN = "Monday, November 30 at midnight EST";
 
 /** Banner headline shown in PromoBanner. */
 export const PROMO_BANNER_TITLE = "Black Friday";
@@ -35,7 +35,7 @@ function remainingMs(nowMs: number): number {
 }
 
 /**
- * Time left until midnight EST at the end of November 29, 2026.
+ * Time left until midnight EST at the end of November 30, 2026.
  * After that instant the clock is 0 and the banner hides.
  */
 export function getPromoCountdown(nowMs: number = Date.now()): PromoCountdown {
@@ -55,7 +55,7 @@ export function getPromoEndsAtIso(): string {
   return PROMO_ENDS_AT_ISO;
 }
 
-/** Banner stays visible until midnight EST at the end of November 29. */
+/** Banner stays visible until midnight EST at the end of November 30. */
 export function isSitePromoActive(nowMs: number = Date.now()): boolean {
   return nowMs < PROMO_ENDS_AT_MS;
 }

@@ -3449,7 +3449,7 @@ export function getCatalogLanding(slug: string): CatalogLandingContent {
   const career = CAREER[slug];
   const examDetails = EXAM_DETAILS[slug];
   // TODO: set lastUpdated when the page copy is confirmed.
-  // Banner end lives in site-promo.ts (midnight EST, Nov 29, 2026). promoEndsAt is a separate per-course date.
+  // Banner end lives in site-promo.ts (midnight EST, Nov 30, 2026). promoEndsAt is a separate per-course date.
   const page: CatalogLandingContent = {
     ...content,
     ...(career
