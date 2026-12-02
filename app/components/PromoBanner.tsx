@@ -90,7 +90,7 @@ function PromoCountdownDisplay({ countdown }: { countdown: PromoCountdown }) {
 }
 
 /**
- * Cyber Monday strip — subscribe with email to reveal 150OFF. Hidden after midnight EST on December 1.
+ * Cyber Monday strip — subscribe with email to reveal 150OFF. Hidden after midnight EST on December 2.
  */
 export default function PromoBanner() {
   const bannerRef = useRef<HTMLDivElement>(null);
