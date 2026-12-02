@@ -1,17 +1,16 @@
 /**
- * RTE stays a private cohort except during recurring registration hours.
+ * RTE public registration is open right now.
+ * RTE_SCHEDULE_LINK_ENABLED false restores the weekday window:
+ * Eastern time, weekdays 8:30 PM until 10:00 AM the next morning,
+ * Saturday and Sunday open all day.
  *
- * Eastern time (America/New_York):
- * - Weekdays: open from 8:30 PM until 10:00 AM the next morning.
- * - Saturday and Sunday: open the entire day.
- *
- * /private/rte stays open outside those hours. Visiting it sets RTE_PRIVATE_COOKIE.
+ * /private/rte stays open either way.
  */
 /**
  * Direct schedule link: /courses/release-train-engineer/schedule
- * false = that page lists dates only during the public hours above.
+ * true = dates and checkout stay available outside the public hours.
  */
-export const RTE_SCHEDULE_LINK_ENABLED = false;
+export const RTE_SCHEDULE_LINK_ENABLED = true;
 
 /** Set on /private/rte so checkout still works while the public page is closed. */
 export const RTE_PRIVATE_COOKIE = "rte_desk";
@@ -43,6 +42,7 @@ function easternClock(now: number): { weekend: boolean; minutes: number } {
 }
 
 export function isRtePublicEnrollmentOpen(now = Date.now()): boolean {
+  if (RTE_SCHEDULE_LINK_ENABLED) return true;
   const { weekend, minutes } = easternClock(now);
   if (weekend) return true;
   return minutes < OPEN_UNTIL_MINUTES || minutes >= OPEN_FROM_MINUTES;
