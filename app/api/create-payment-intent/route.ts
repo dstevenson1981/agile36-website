@@ -11,7 +11,12 @@ import { chargeCorporateAccount } from '@/app/lib/corporate-charge';
 import { isCorporateCodeFormat, normalizeCorporateCode } from '@/app/lib/corporate';
 import { findComboById } from '@/app/combo-courses/data';
 import { anySchedulesOverlap, COMBO_DATE_OVERLAP_MESSAGE } from '@/app/lib/schedule-overlap';
-import { isRtePublicEnrollmentOpen, RTE_SCHEDULE_LINK_ENABLED } from '@/app/lib/rte-public-weekend';
+import {
+  hasRtePrivateAccess,
+  isRtePublicEnrollmentOpen,
+  RTE_PRIVATE_COOKIE,
+  RTE_SCHEDULE_LINK_ENABLED,
+} from '@/app/lib/rte-public-weekend';
 import { DATE_LATER_SCHEDULE_ID, payLaterOffer, priceDateLater } from '@/app/lib/pay-later';
 
 export const dynamic = 'force-dynamic';
@@ -166,6 +171,9 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+    const rtePrivate = hasRtePrivateAccess(request.cookies.get(RTE_PRIVATE_COOKIE)?.value);
+    const rteEnrollmentOpen = rtePrivate || RTE_SCHEDULE_LINK_ENABLED || isRtePublicEnrollmentOpen();
+
     if (dateLater) {
       const offer = payLaterOffer(typeof courseSlug === 'string' ? courseSlug : '');
       if (!offer) {
@@ -174,11 +182,7 @@ export async function POST(request: NextRequest) {
           { status: 400 }
         );
       }
-      if (
-        offer.slug === 'release-train-engineer' &&
-        !RTE_SCHEDULE_LINK_ENABLED &&
-        !isRtePublicEnrollmentOpen()
-      ) {
+      if (offer.slug === 'release-train-engineer' && !rteEnrollmentOpen) {
         return NextResponse.json(
           { error: 'RTE registration is closed right now.' },
           { status: 403 }
@@ -192,7 +196,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!dateLater && !isCombo && !RTE_SCHEDULE_LINK_ENABLED && !isRtePublicEnrollmentOpen()) {
+    if (!dateLater && !isCombo && !rteEnrollmentOpen) {
       const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
       const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
       if (!supabaseUrl || !supabaseKey) {

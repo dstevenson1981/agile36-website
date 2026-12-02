@@ -8,6 +8,7 @@ import {
   isProPracticeExamPath,
 } from './app/lib/pro-practice-exams-enabled';
 import { parentCourseForLocationPath } from './app/lib/location-training-pages';
+import { RTE_PRIVATE_COOKIE, RTE_PRIVATE_COOKIE_VALUE } from './app/lib/rte-public-weekend';
 
 // Paths that don't need auth (skip Supabase session refresh to avoid refresh_token errors)
 const PUBLIC_PATHS = ['/combo-courses', '/courses', '/contact', '/corporate', '/about', '/'];
@@ -134,6 +135,16 @@ export async function middleware(request: NextRequest) {
   }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
+
+  if (pathname === '/private/rte' || pathname.startsWith('/private/rte/')) {
+    response.cookies.set(RTE_PRIVATE_COOKIE, RTE_PRIVATE_COOKIE_VALUE, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  }
 
   // Pruned city geo landings → parent course (covers unknown city slugs too).
   const locationParent = parentCourseForLocationPath(pathname);

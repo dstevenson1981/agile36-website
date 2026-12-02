@@ -119,21 +119,6 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
-        source: '/private/rte',
-        destination: '/courses/release-train-engineer/schedule',
-        permanent: false,
-      },
-      {
-        source: '/private/rte/checkout',
-        destination: '/courses/release-train-engineer/schedule/checkout',
-        permanent: false,
-      },
-      {
-        source: '/private/rte/checkout/:path*',
-        destination: '/courses/release-train-engineer/schedule/checkout/:path*',
-        permanent: false,
-      },
-      {
         source: '/safe-value-stream-mapping-microcredential-course',
         destination: '/courses/value-stream-mapping',
         permanent: true,

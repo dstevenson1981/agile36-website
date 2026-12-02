@@ -7,7 +7,7 @@ import type { CourseScheduleRow } from "@/app/lib/schedule-display";
 
 export async function fetchActiveCourseSchedules(
   courseSlug: string,
-  options?: { includeHidden?: boolean }
+  options?: { includeHidden?: boolean; ignoreRteHours?: boolean }
 ): Promise<CourseScheduleRow[]> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey =
@@ -21,6 +21,7 @@ export async function fetchActiveCourseSchedules(
   const includeHidden = options?.includeHidden === true;
   const rteClosed =
     courseSlug === "release-train-engineer" &&
+    !options?.ignoreRteHours &&
     !isRtePublicEnrollmentOpen() &&
     !RTE_SCHEDULE_LINK_ENABLED;
   if (rteClosed) return [];

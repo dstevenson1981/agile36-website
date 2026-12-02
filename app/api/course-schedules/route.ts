@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { isRtePublicEnrollmentOpen, RTE_SCHEDULE_LINK_ENABLED } from '@/app/lib/rte-public-weekend';
+import {
+  hasRtePrivateAccess,
+  isRtePublicEnrollmentOpen,
+  RTE_PRIVATE_COOKIE,
+  RTE_SCHEDULE_LINK_ENABLED,
+} from '@/app/lib/rte-public-weekend';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -14,8 +19,9 @@ export async function GET(request: NextRequest) {
     const includeHidden =
       searchParams.get('include_hidden') === '1' ||
       searchParams.get('include_hidden') === 'true';
+    const rtePrivate = hasRtePrivateAccess(request.cookies.get(RTE_PRIVATE_COOKIE)?.value);
     const rteRegistrationClosed =
-      !RTE_SCHEDULE_LINK_ENABLED && !isRtePublicEnrollmentOpen();
+      !rtePrivate && !RTE_SCHEDULE_LINK_ENABLED && !isRtePublicEnrollmentOpen();
     const allowHiddenList =
       courseSlug === 'release-train-engineer' &&
       (isRtePublicEnrollmentOpen() || (includeHidden && RTE_SCHEDULE_LINK_ENABLED));
