@@ -356,10 +356,10 @@ export default function ScheduleCard({
               quantity={quantity}
               label={enrollLabel}
               checkoutBasePath={checkoutBasePath}
-              className={`flex-1 px-4 py-3 text-center text-sm font-semibold text-[#111111] transition-all ${
+              className={`flex-1 px-4 py-3 text-center text-sm font-semibold transition-all ${
                 premium
-                  ? "rounded-xl bg-[#111111] shadow-[0_10px_24px_-12px_rgba(17, 17, 17,.8)] hover:bg-[#000000] hover:shadow-[0_14px_28px_-12px_rgba(17, 17, 17,.9)]"
-                  : "rounded-lg bg-[#F5B942] shadow-sm hover:bg-[#e0a82e]"
+                  ? "rounded-xl bg-[#111111] text-white shadow-[0_10px_24px_-12px_rgba(17,17,17,.8)] hover:bg-[#000000] hover:shadow-[0_14px_28px_-12px_rgba(17,17,17,.9)]"
+                  : "rounded-lg bg-[#F5B942] text-[#111111] shadow-sm hover:bg-[#e0a82e]"
               }`}
             />
             <button
