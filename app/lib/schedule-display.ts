@@ -327,11 +327,15 @@ function addDaysKey(key: string, days: number): string {
   return `${date.getFullYear()}-${nextMonth}-${nextDay}`;
 }
 
+/** December 16–18, 2026 RTE. Shown as one seat left until the class starts. */
+const ONE_SEAT_LEFT_SCHEDULE_ID = "a82d10a5-2a00-4a1b-a40d-1fddb30c1a36";
+
 /** Public seat line. Never the real remaining count. 3 or 4 inside two weeks, otherwise nothing. */
-export function marketedSeatsLeft(schedule: { id?: string | null; start_date?: string | null }): 3 | 4 | null {
+export function marketedSeatsLeft(schedule: { id?: string | null; start_date?: string | null }): 1 | 3 | 4 | null {
   const start = schedule.start_date ? dateKey(schedule.start_date) : null;
   if (!start) return null;
   const today = todayKey();
+  if (schedule.id === ONE_SEAT_LEFT_SCHEDULE_ID && start >= today) return 1;
   if (start < today || start > addDaysKey(today, 14)) return null;
   const seed = schedule.id || start;
   let hash = 0;
@@ -349,7 +353,7 @@ export function getScheduleUrgency(schedule: CourseScheduleRow): ScheduleUrgency
   const seats = marketedSeatsLeft(schedule);
   const isLowSeats = false;
   const show = seats != null;
-  const message = seats == null ? "" : `Only ${seats} seats left`;
+  const message = seats == null ? "" : seats === 1 ? "Only 1 seat left" : `Only ${seats} seats left`;
 
   return { show, isWithinNext7Days, isWithin8to14Days, isLowSeats, message };
 }
