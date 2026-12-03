@@ -149,10 +149,6 @@ export default function PromoBanner() {
           aria-label={`${PROMO_BANNER_TITLE}, $${BANNER_DISCOUNT_AMOUNT} off. ${PROMO_BANNER_CTA}. Code expires ${PROMO_CODE_EXPIRES_IN}.`}
         >
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-md bg-[#E10600] text-[9px] font-extrabold leading-none tracking-wide text-white">
-              <span>BLACK</span>
-              <span>FRIDAY</span>
-            </span>
             <p className="min-w-0 text-sm font-extrabold leading-tight text-white sm:truncate sm:text-base">
               <span className="text-[#F5B942]">{PROMO_BANNER_TITLE.toUpperCase()}</span>
               <span className="font-medium text-white/80"> | </span>
