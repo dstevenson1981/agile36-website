@@ -185,7 +185,7 @@ Deno.serve(async (req) => {
           '{course_name}': lead.course_name || template.course_name || '',
           '{next_cohort_date}': formattedDate,
           '{seats_left}': seatsLeft,
-          '{discount_code}': template.discount_code || '150OFF',
+          '{discount_code}': template.discount_code || '100OFF',
           '{discount_amount}': String(template.discount_amount || 150),
         };
 

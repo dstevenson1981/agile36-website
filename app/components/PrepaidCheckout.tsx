@@ -169,7 +169,7 @@ function PayLaterForm() {
       </p>
       {saleOn ? (
         <p className="mt-3 text-sm text-[#374151]">
-          Cyber Monday: enter {BANNER_COUPON_CODE} for {money(BANNER_DISCOUNT_AMOUNT)} off. The code ends {PROMO_CODE_EXPIRES_IN}.
+          Flash Sale: enter {BANNER_COUPON_CODE} for {money(BANNER_DISCOUNT_AMOUNT)} off. The code expires {PROMO_CODE_EXPIRES_IN}.
         </p>
       ) : null}
 
