@@ -18,6 +18,7 @@ const FOOTER_COLUMNS = [
       { label: "View All Courses", href: "/courses" },
       { label: "Combo Courses", href: "/combo-courses" },
       { label: "Corporate Training", href: "/corporate" },
+      { label: "Gift Cards", href: "/gift-cards" },
       { label: "Practice Tests", href: "/test" },
     ],
   },

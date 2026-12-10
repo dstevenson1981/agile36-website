@@ -9,8 +9,8 @@ function SuccessBody() {
   const paymentIntentId = params.get("payment_intent") || "";
   const email = params.get("email") || "";
   const [ready, setReady] = useState(false);
-  const loginHref = `/account/login?next=${encodeURIComponent("/account")}${email ? `&email=${encodeURIComponent(email)}` : ""}`;
-  const signupHref = `/account/signup?next=${encodeURIComponent("/account")}${email ? `&email=${encodeURIComponent(email)}` : ""}`;
+  const loginHref = `/account/login?next=${encodeURIComponent("/account/prepaid")}${email ? `&email=${encodeURIComponent(email)}` : ""}`;
+  const signupHref = `/account/signup?next=${encodeURIComponent("/account/prepaid")}${email ? `&email=${encodeURIComponent(email)}` : ""}`;
 
   useEffect(() => {
     if (!paymentIntentId) {
@@ -29,7 +29,7 @@ function SuccessBody() {
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B8860B]">Payment received</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#111111]">Your course is paid. The date is still open.</h1>
       <p className="mt-3 text-base leading-7 text-[#374151]">
-        Create an account or log in with the same email you just used. My Account will show a credit for this course. Choose a date there. You will not be charged again.
+        Create an account or log in with the same email you just used. Prepaid orders is in the left menu. Choose a date there. You will not be charged again.
       </p>
       {ready && paymentIntentId ? (
         <div className="mt-6 flex flex-wrap gap-3">

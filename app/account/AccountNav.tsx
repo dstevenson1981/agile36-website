@@ -12,11 +12,14 @@ const baseNavItems = [
 
 export default function AccountNav({
   userEmail,
+  showPrepaidOrders = false,
   showPracticeExams = false,
   showCourseExams = false,
   showCourseMaterials = false,
 }: {
   userEmail?: string;
+  /** Open prepaid credit with no class date yet. */
+  showPrepaidOrders?: boolean;
   /** Pro practice exams — only when the user is enrolled in a supported course. */
   showPracticeExams?: boolean;
   /** AI PM course exam — shown when the user has a paid AI PM order. */
@@ -28,6 +31,9 @@ export default function AccountNav({
   const router = useRouter();
 
   const navItems = [
+    ...(showPrepaidOrders
+      ? [{ href: '/account/prepaid', label: 'Prepaid orders', icon: '🎫' }]
+      : []),
     ...baseNavItems,
     ...(showPracticeExams
       ? [{ href: '/account/practice-exams', label: 'Pro Practice Exams', icon: '📝' }]

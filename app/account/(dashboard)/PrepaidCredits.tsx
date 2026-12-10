@@ -20,7 +20,7 @@ export default function PrepaidCredits({ credits }: { credits: PrepaidCredit[] }
   );
 }
 
-function CreditCard({ credit }: { credit: PrepaidCredit }) {
+export function PrepaidDatePicker({ credit }: { credit: PrepaidCredit }) {
   const [rows, setRows] = useState<CourseScheduleRow[]>([]);
   const [scheduleId, setScheduleId] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -64,47 +64,53 @@ function CreditCard({ credit }: { credit: PrepaidCredit }) {
     setDone(when || "Date confirmed.");
   };
 
+  if (done) {
+    return <p className="mt-3 text-sm leading-6 text-[#374151]">You are registered for {done}. This credit is used.</p>;
+  }
+
+  return (
+    <>
+      <label className="mt-4 block text-sm font-medium text-[#111111]">
+        Choose your class date
+        <select
+          value={scheduleId}
+          onChange={(event) => setScheduleId(event.target.value)}
+          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+        >
+          {rows.length === 0 ? <option value="">No upcoming dates yet</option> : null}
+          {rows.map((row) => {
+            const when = formatDateRange(row.start_date, row.end_date, row.timezone);
+            const time = formatTimeRange(row.start_time, row.end_time);
+            return (
+              <option key={row.id} value={row.id}>
+                {when}
+                {time ? ` · ${time}` : ""}
+              </option>
+            );
+          })}
+        </select>
+      </label>
+      {error ? <p className="mt-2 text-sm text-[#9f1239]">{error}</p> : null}
+      <button
+        type="button"
+        onClick={confirm}
+        disabled={busy || !scheduleId}
+        className="mt-4 rounded-lg bg-[#F5B942] px-4 py-2 text-sm font-bold text-[#111111] disabled:opacity-50"
+      >
+        {busy ? "Confirming…" : "Confirm date"}
+      </button>
+    </>
+  );
+}
+
+function CreditCard({ credit }: { credit: PrepaidCredit }) {
   return (
     <article className="rounded-2xl border border-[#EAEAEA] bg-white p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B8860B]">Prepaid Training</p>
       <h2 className="mt-1 text-xl font-semibold tracking-[-0.03em] text-[#111111]">
         You have a credit for {credit.courseName}
       </h2>
-      {done ? (
-        <p className="mt-3 text-sm leading-6 text-[#374151]">You are registered for {done}. This credit is used.</p>
-      ) : (
-        <>
-          <label className="mt-4 block text-sm font-medium text-[#111111]">
-            Upcoming dates
-            <select
-              value={scheduleId}
-              onChange={(event) => setScheduleId(event.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
-            >
-              {rows.length === 0 ? <option value="">No upcoming dates yet</option> : null}
-              {rows.map((row) => {
-                const when = formatDateRange(row.start_date, row.end_date, row.timezone);
-                const time = formatTimeRange(row.start_time, row.end_time);
-                return (
-                  <option key={row.id} value={row.id}>
-                    {when}
-                    {time ? ` · ${time}` : ""}
-                  </option>
-                );
-              })}
-            </select>
-          </label>
-          {error ? <p className="mt-2 text-sm text-[#9f1239]">{error}</p> : null}
-          <button
-            type="button"
-            onClick={confirm}
-            disabled={busy || !scheduleId}
-            className="mt-4 rounded-lg bg-[#F5B942] px-4 py-2 text-sm font-bold text-[#111111] disabled:opacity-50"
-          >
-            {busy ? "Confirming…" : "Confirm date"}
-          </button>
-        </>
-      )}
+      <PrepaidDatePicker credit={credit} />
     </article>
   );
 }

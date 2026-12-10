@@ -18,6 +18,7 @@ import {
   RTE_SCHEDULE_LINK_ENABLED,
 } from '@/app/lib/rte-public-weekend';
 import { DATE_LATER_SCHEDULE_ID, payLaterOffer, priceDateLater } from '@/app/lib/pay-later';
+import { coverCheckoutWithGiftCard, isGiftCardCode } from '@/app/lib/gift-cards';
 
 export const dynamic = 'force-dynamic';
 
@@ -479,6 +480,47 @@ export async function POST(request: NextRequest) {
       chargeAmountDollars = priced.charge;
       promoDiscountDollars = priced.discount;
       stripeOriginalForMeta = priced.original;
+    }
+
+    if (!isCombo && chargeAmountDollars < 0.5 && String(effectivePromoCode || '').trim()) {
+      const covered = await coverCheckoutWithGiftCard({
+        code: String(effectivePromoCode).trim(),
+        appliedDollars: promoDiscountDollars,
+        chargeDollars: chargeAmountDollars,
+        order: {
+          scheduleId: String(effectiveScheduleId || ''),
+          courseSlug: typeof courseSlug === 'string' ? courseSlug : '',
+          courseName: dateLaterCourseName || (typeof courseName === 'string' ? courseName : ''),
+          plan: String(selectedPlan || 'basic'),
+          quantity: Math.max(1, parseInt(String(quantity ?? 1), 10) || 1),
+          originalAmount: stripeOriginalForMeta,
+          customerEmail: String(customerEmail || ''),
+          customerName: String(customerName || ''),
+          customerPhone: String(enrollmentData?.phone || ''),
+          alternativeContact: String(enrollmentData?.alternativeContact || ''),
+          enrollingFor: String(enrollmentData?.enrollingFor || 'myself'),
+          scheduleDate: dateLater ? 'Date not chosen' : String(enrollmentData?.scheduleDate || ''),
+          scheduleTime: String(enrollmentData?.scheduleTime || ''),
+          duration: String(enrollmentData?.duration || ''),
+          timezone: String(enrollmentData?.timezone || ''),
+        },
+      });
+      if (covered && 'error' in covered) {
+        return NextResponse.json({ error: covered.error }, { status: 400 });
+      }
+      if (covered && 'paymentIntentId' in covered) {
+        return NextResponse.json({
+          giftCardCoversAll: true,
+          paymentIntentId: covered.paymentIntentId,
+          amount: 0,
+        });
+      }
+      if (isGiftCardCode(String(effectivePromoCode))) {
+        return NextResponse.json(
+          { error: 'The card payment would be under $0.50. Use a gift card that covers the class, or remove the code and pay the class price.' },
+          { status: 400 },
+        );
+      }
     }
 
     // Get schedule details for better description

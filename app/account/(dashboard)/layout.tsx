@@ -5,6 +5,7 @@ import { hasAiProductManagementExamAccess } from '@/app/lib/exams/ai-product-man
 import { hasAiProductManagementCourseAccess } from '@/app/lib/course-materials';
 import { hasPracticeExamHubAccess } from '@/app/lib/practice-exams';
 import AccountNav from '../AccountNav';
+import { DATE_LATER_SCHEDULE_ID } from '@/app/lib/pay-later';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,11 +26,21 @@ export default async function DashboardLayout({
     redirect(`/account/login?next=${encodeURIComponent(pathWithSearch)}`);
   }
 
-  const [showCourseExams, showCourseMaterials, showPracticeExams] = await Promise.all([
+  const email = user.email?.trim();
+  const [{ count: prepaidCount }, showCourseExams, showCourseMaterials, showPracticeExams] = await Promise.all([
+    email
+      ? supabase
+          .from('orders')
+          .select('id', { count: 'exact', head: true })
+          .eq('schedule_id', DATE_LATER_SCHEDULE_ID)
+          .eq('payment_status', 'succeeded')
+          .ilike('customer_email', email)
+      : Promise.resolve({ count: 0 }),
     hasAiProductManagementExamAccess(),
     hasAiProductManagementCourseAccess(),
     hasPracticeExamHubAccess(),
   ]);
+  const showPrepaidOrders = (prepaidCount ?? 0) > 0;
 
   const path = (pathWithSearch.split('?')[0] || '').replace(/\/$/, '') || '/';
   if (path.startsWith('/account/practice-exams') && !showPracticeExams) {
@@ -49,6 +60,7 @@ export default async function DashboardLayout({
           <aside className="lg:w-56 flex-shrink-0">
             <AccountNav
               userEmail={user.email ?? undefined}
+              showPrepaidOrders={showPrepaidOrders}
               showPracticeExams={showPracticeExams}
               showCourseExams={showCourseExams}
               showCourseMaterials={showCourseMaterials}

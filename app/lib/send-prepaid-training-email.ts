@@ -26,18 +26,18 @@ async function send(to: string, subject: string, text: string, html: string): Pr
 }
 
 export async function sendPrepaidPaidEmail(to: string, courseName: string): Promise<SendResult> {
-  const accountUrl = "https://www.agile36.com/account/login?next=/account";
+  const accountUrl = "https://www.agile36.com/account/login?next=/account/prepaid";
   const text = [
     `You paid for ${courseName}.`,
     "",
-    "You are not on a class roster yet. Create an account or log in with this email, then confirm a date in My Account. There is no second charge.",
+    "You are not on a class roster yet. Create an account or log in with this email, then open Prepaid orders in the left menu and choose a date. There is no second charge.",
     "",
     accountUrl,
   ].join("\n");
   const html = `
     <p>You paid for <strong>${courseName}</strong>.</p>
-    <p>You are not on a class roster yet. Create an account or log in with this email, then confirm a date in My Account. There is no second charge.</p>
-    <p><a href="${accountUrl}">Open My Account</a></p>
+    <p>You are not on a class roster yet. Create an account or log in with this email, then open Prepaid orders in the left menu and choose a date. There is no second charge.</p>
+    <p><a href="${accountUrl}">Open Prepaid orders</a></p>
   `.trim();
   return send(to, `Prepaid Training received — ${courseName}`, text, html);
 }

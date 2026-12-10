@@ -216,7 +216,7 @@ function PayLaterForm() {
             />
           </label>
           <label className="block text-sm font-medium text-[#111111]">
-            Promo code <span className="font-normal text-[#6B6B6B]">(optional)</span>
+            Gift card or promo code <span className="font-normal text-[#6B6B6B]">(optional)</span>
             <input
               value={promo}
               onChange={(event) => setPromo(event.target.value)}

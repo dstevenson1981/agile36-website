@@ -19,7 +19,7 @@ export default async function OrdersPage() {
 
   const { data: orders, error } = await supabase
     .from('orders')
-    .select('id, course_name, course_slug, amount, currency, schedule_date, payment_status, created_at, payment_intent_id')
+    .select('id, course_name, course_slug, amount, currency, schedule_id, schedule_date, payment_status, created_at, payment_intent_id')
     .ilike('customer_email', email)
     .order('created_at', { ascending: false });
 

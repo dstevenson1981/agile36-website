@@ -3,6 +3,7 @@ export type CreatePaymentIntentResult = {
   clientSecret?: string | null;
   paymentIntentId?: string;
   corporateCharge?: boolean;
+  giftCardCoversAll?: boolean;
   error?: string;
 };
 
@@ -14,6 +15,11 @@ export async function handleCreatePaymentIntentResult(
     onCardReady: (clientSecret: string, paymentIntentId: string) => void;
   },
 ): Promise<{ handled: boolean; error?: string }> {
+  if (data.giftCardCoversAll && data.paymentIntentId) {
+    window.location.href = opts.successUrl(data.paymentIntentId);
+    return { handled: true };
+  }
+
   if (data.corporateCharge && data.paymentIntentId) {
     try {
       await fetch('/api/confirm-payment', {

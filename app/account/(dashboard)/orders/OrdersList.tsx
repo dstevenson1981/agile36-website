@@ -1,16 +1,23 @@
 'use client';
 
+import { PrepaidDatePicker } from '../PrepaidCredits';
+
 type Order = {
   id: string;
   course_name: string;
   course_slug: string;
   amount: number | string;
   currency: string;
+  schedule_id?: string;
   schedule_date: string;
   payment_status: string;
   created_at: string;
   payment_intent_id?: string;
 };
+
+function needsDate(order: Order) {
+  return order.payment_status === 'succeeded' && order.schedule_id === 'date-later' && Boolean(order.payment_intent_id);
+}
 
 export default function OrdersList({ orders }: { orders: Order[] }) {
   if (orders.length === 0) {

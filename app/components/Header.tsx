@@ -392,6 +392,12 @@ export default function Header() {
                   Corporate
                 </Link>
                 <Link
+                  href="/gift-cards"
+                  className="whitespace-nowrap text-[#111111] hover:text-[#B8860B] font-medium transition-colors text-[13px] 2xl:text-sm"
+                >
+                  Gift Cards
+                </Link>
+                <Link
                   href="/account"
                   className="inline-flex items-center justify-center h-9 px-3.5 rounded-lg bg-[#111111] text-white text-[13px] 2xl:text-sm font-semibold hover:bg-[#000000] transition-colors whitespace-nowrap"
                 >
@@ -474,6 +480,13 @@ export default function Header() {
                 className="block px-4 py-3 text-[#111111] hover:bg-[#111111]/5 rounded-md font-medium"
               >
                 Corporate
+              </Link>
+              <Link
+                href="/gift-cards"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block px-4 py-3 text-[#111111] hover:bg-[#111111]/5 rounded-md font-medium"
+              >
+                Gift Cards
               </Link>
               <Link 
                 href="/account" 

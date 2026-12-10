@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import { sendPrepaidPaidEmail } from '@/app/lib/send-prepaid-training-email';
+import { isGiftCardCode, redeemGiftCard } from '@/app/lib/gift-cards';
 
 const getStripe = () => {
   const secretKey = process.env.STRIPE_SECRET_KEY;
@@ -267,6 +268,13 @@ export async function POST(request: NextRequest) {
           console.error('Error inserting combo enrollment lead:', insertComboLeadError);
         }
       }
+    }
+
+    const giftCode = String(paymentIntent.metadata?.promoCode || '');
+    const giftApplied = Number(paymentIntent.metadata?.promoDiscount || 0);
+    if (isGiftCardCode(giftCode) && giftApplied > 0) {
+      const redeemed = await redeemGiftCard(supabase, giftCode, giftApplied, paymentIntent.id);
+      if (!redeemed.ok) console.error('Gift card balance update failed:', redeemed.error);
     }
 
     return NextResponse.json({
