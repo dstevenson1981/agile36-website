@@ -17,7 +17,7 @@ import {
   RTE_PRIVATE_COOKIE,
   RTE_SCHEDULE_LINK_ENABLED,
 } from '@/app/lib/rte-public-weekend';
-import { DATE_LATER_SCHEDULE_ID, payLaterOffer, priceDateLater } from '@/app/lib/pay-later';
+import { DATE_LATER_SCHEDULE_ID, payLaterOffer, priceDateLater, RTE_PRIVATE_UNDATED } from '@/app/lib/pay-later';
 import { coverCheckoutWithGiftCard, isGiftCardCode } from '@/app/lib/gift-cards';
 
 export const dynamic = 'force-dynamic';
@@ -175,15 +175,20 @@ export async function POST(request: NextRequest) {
     const rtePrivate = hasRtePrivateAccess(request.cookies.get(RTE_PRIVATE_COOKIE)?.value);
     const rteEnrollmentOpen = rtePrivate || RTE_SCHEDULE_LINK_ENABLED || isRtePublicEnrollmentOpen();
 
+    const offerKey = typeof body.offer === 'string' ? body.offer.trim() : '';
+    const rtePrivateUndated = offerKey === RTE_PRIVATE_UNDATED.key;
+
     if (dateLater) {
-      const offer = payLaterOffer(typeof courseSlug === 'string' ? courseSlug : '');
+      const offer = rtePrivateUndated
+        ? { slug: RTE_PRIVATE_UNDATED.slug }
+        : payLaterOffer(typeof courseSlug === 'string' ? courseSlug : '');
       if (!offer) {
         return NextResponse.json(
           { error: 'This course cannot be purchased without a date.' },
           { status: 400 }
         );
       }
-      if (offer.slug === 'release-train-engineer' && !rteEnrollmentOpen) {
+      if (offer.slug === 'release-train-engineer' && !rtePrivateUndated && !rteEnrollmentOpen) {
         return NextResponse.json(
           { error: 'RTE registration is closed right now.' },
           { status: 403 }
@@ -458,6 +463,7 @@ export async function POST(request: NextRequest) {
         code: String(effectivePromoCode || ''),
         selectedPlan,
         quantity,
+        offerKey,
       });
       if ('error' in priced) {
         return NextResponse.json({ error: priced.error }, { status: 400 });

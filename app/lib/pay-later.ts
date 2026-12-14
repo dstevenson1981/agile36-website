@@ -8,6 +8,14 @@ import {
 /** Stored on orders until the buyer chooses a cohort. Not a real schedule id. */
 export const DATE_LATER_SCHEDULE_ID = "date-later";
 
+/** Undated RTE checkout. Public list price stays on the catalog. */
+export const RTE_PRIVATE_UNDATED = {
+  key: "rte-private",
+  slug: "release-train-engineer",
+  courseName: "Private",
+  price: 750,
+} as const;
+
 export type PayLaterOffer = {
   slug: string;
   courseName: string;
@@ -92,16 +100,29 @@ export function prepaidCheckoutSchedule(slug: string) {
 
 export async function priceDateLater(
   supabase: PromoClient,
-  args: { courseSlug: string; code: string; selectedPlan?: unknown; quantity?: unknown },
+  args: { courseSlug: string; code: string; selectedPlan?: unknown; quantity?: unknown; offerKey?: string },
 ): Promise<
   | { charge: number; discount: number; original: number; courseName: string; code: string }
   | { error: string }
 > {
-  const offer = payLaterOffer(args.courseSlug);
+  const privateOffer = args.offerKey === RTE_PRIVATE_UNDATED.key;
+  if (privateOffer && args.courseSlug.trim() !== RTE_PRIVATE_UNDATED.slug) {
+    return { error: "This private price is only for Release Train Engineer." };
+  }
+  const offer = privateOffer
+    ? {
+        slug: RTE_PRIVATE_UNDATED.slug,
+        courseName: RTE_PRIVATE_UNDATED.courseName,
+        price: RTE_PRIVATE_UNDATED.price,
+      }
+    : payLaterOffer(args.courseSlug);
   if (!offer) return { error: "This course cannot be purchased without a date." };
+  if (privateOffer && args.code.trim()) {
+    return { error: "This private price does not take a promo code." };
+  }
 
   const quantity = Math.max(1, Math.min(100, parseInt(String(args.quantity ?? 1), 10) || 1));
-  const unit = args.selectedPlan === "pro" ? roundMoney(offer.price * 1.15) : offer.price;
+  const unit = !privateOffer && args.selectedPlan === "pro" ? roundMoney(offer.price * 1.15) : offer.price;
   const original = roundMoney(unit * quantity);
   const code = args.code.trim();
   if (!code) {
