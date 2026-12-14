@@ -22,6 +22,7 @@ const countries: Country[] = [
   { code: "BE", dialCode: "+32", flag: "🇧🇪", name: "Belgium" },
   { code: "CH", dialCode: "+41", flag: "🇨🇭", name: "Switzerland" },
   { code: "AT", dialCode: "+43", flag: "🇦🇹", name: "Austria" },
+  { code: "CZ", dialCode: "+420", flag: "🇨🇿", name: "Czech Republic" },
   { code: "SE", dialCode: "+46", flag: "🇸🇪", name: "Sweden" },
   { code: "NO", dialCode: "+47", flag: "🇳🇴", name: "Norway" },
   { code: "DK", dialCode: "+45", flag: "🇩🇰", name: "Denmark" },
