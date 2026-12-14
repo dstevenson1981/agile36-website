@@ -16,11 +16,21 @@ export default async function DashboardLayout({
 }) {
   const hdrs = await headers();
   const pathWithSearch = hdrs.get('x-agile36-path') || '/account';
+  const path = (pathWithSearch.split('?')[0] || '').replace(/\/$/, '') || '/';
+  const isPublicRteExam = path === '/account/practice-exams/rte';
 
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  if (!user && isPublicRteExam) {
+    return (
+      <div className="min-h-screen bg-[#f6f9fd] text-[#111111]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">{children}</div>
+      </div>
+    );
+  }
 
   if (!user) {
     redirect(`/account/login?next=${encodeURIComponent(pathWithSearch)}`);
@@ -42,8 +52,11 @@ export default async function DashboardLayout({
   ]);
   const showPrepaidOrders = (prepaidCount ?? 0) > 0;
 
-  const path = (pathWithSearch.split('?')[0] || '').replace(/\/$/, '') || '/';
-  if (path.startsWith('/account/practice-exams') && !showPracticeExams) {
+  if (
+    path.startsWith('/account/practice-exams') &&
+    !showPracticeExams &&
+    !isPublicRteExam
+  ) {
     redirect('/account');
   }
 
