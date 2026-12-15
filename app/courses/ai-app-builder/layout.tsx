@@ -13,7 +13,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: courseTitle("ai-app-builder"),
   description:
-    "Build apps you can sell, or use to grow your own business. Live two-day no-code AI app builder training: 8 hours, 4 hours per day. No coding experience required. Rated 4.9/5 from Agile36 learners.",
+    "Build apps you can sell, or use to grow your own business. Live one-day no-code AI app builder training: 4 hours. No coding experience required. Rated 4.9/5 from Agile36 learners.",
   keywords: [
     "no-code AI app builder",
     "no-code app training",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     images: [...DEFAULT_OG_IMAGES],
     title: courseOgTitle("ai-app-builder"),
     description:
-      "Build apps you can sell, or use to grow your own business. Live two-day training with AI-powered no-code tools. 8 hours, 4 hours per day.",
+      "Build apps you can sell, or use to grow your own business. Live one-day training with AI-powered no-code tools. 4 hours.",
     type: "website",
     url: "https://www.agile36.com/courses/ai-app-builder",
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: courseLong("ai-app-builder"),
     description:
-      "Turn a real business problem into a working application without writing code. 8 hours over two days. No coding experience required.",
+      "Turn a real business problem into a working application without writing code. 4 hours in one day. No coding experience required.",
   },
   alternates: {
     canonical: "https://www.agile36.com/courses/ai-app-builder",
@@ -57,7 +57,7 @@ export default async function AIAppBuilderLayout({
       schedulePath: "/courses/ai-app-builder/schedule",
       courseDisplayName: "No-Code AI App Builder™ Certification Training",
       description:
-        "Live, hands-on training to turn a real business problem into a working application using AI-powered no-code tools. Eight hours over two days. No coding experience required.",
+        "Live, hands-on training to turn a real business problem into a working application using AI-powered no-code tools. Four hours in one day. No coding experience required.",
       teaches: [
         "Finding business problems worth solving",
         "Turning client needs into app requirements",

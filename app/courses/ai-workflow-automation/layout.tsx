@@ -13,7 +13,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: courseTitle("ai-workflow-automation"),
   description:
-    "Turn manual business processes into working automations. Live two-day training with n8n, Claude, APIs, and webhooks — 8 hours, 4 hours per day. No traditional programming required. Rated 4.9/5 from Agile36 learners.",
+    "Turn manual business processes into working automations. Live one-day training with n8n, Claude, APIs, and webhooks — 4 hours. No traditional programming required. Rated 4.9/5 from Agile36 learners.",
   keywords: [
     "AI workflow automation",
     "n8n training",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     images: [...DEFAULT_OG_IMAGES],
     title: courseOgTitle("ai-workflow-automation"),
     description:
-      "Turn manual business processes into working automations. Live two-day training with n8n, Claude, APIs, and webhooks — 8 hours, 4 hours per day.",
+      "Turn manual business processes into working automations. Live one-day training with n8n, Claude, APIs, and webhooks — 4 hours.",
     type: "website",
     url: "https://www.agile36.com/courses/ai-workflow-automation",
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: courseLong("ai-workflow-automation"),
     description:
-      "Build complete workflows with n8n, Claude, APIs, and webhooks. 8 hours over two days. No traditional programming required.",
+      "Build complete workflows with n8n, Claude, APIs, and webhooks. 4 hours in one day. No traditional programming required.",
   },
   alternates: {
     canonical: "https://www.agile36.com/courses/ai-workflow-automation",
@@ -57,7 +57,7 @@ export default async function AIWorkflowAutomationLayout({
       schedulePath: "/courses/ai-workflow-automation/schedule",
       courseDisplayName: "AI Workflow Automation™ Certification Training",
       description:
-        "Live, hands-on training to map a manual business process and build a working automation with n8n, Claude, APIs, webhooks, and human approvals. Eight hours over two days.",
+        "Live, hands-on training to map a manual business process and build a working automation with n8n, Claude, APIs, webhooks, and human approvals. Four hours in one day.",
       teaches: [
         "Finding high-value automation opportunities",
         "Mapping complete workflows",

@@ -1110,8 +1110,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-agent-builder",
     price: PRICE["ai-agent-builder"],
-    duration: { days: "2 days", hours: "8" },
-    credits: "8 PDUs",
+    duration: { days: "1 day", hours: "4" },
+    credits: "4 PDUs",
     accreditation: {
       safe: false,
       credential: "AI Agents and Automation™",
@@ -1135,12 +1135,12 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     industries: INDUSTRIES,
     landing: {
       crumb: "No-Code AI Agents",
-      lede: "This is not another course about prompting AI. Over two live days you build a fleet of business agents, a voice agent, and a working application.",
-      difference: "You will not spend eight hours watching demonstrations. You build with GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — and leave with one working system.",
+      lede: "This is not another course about prompting AI. In one live day you build a fleet of business agents, a voice agent, and a working application.",
+      difference: "You will not spend four hours watching demonstrations. You build with GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — and leave with one working system.",
       outcomes: [],
       curriculumModules: [
-        { title: "Day One: Build the Agent Fleet", topics: ["Turn a business process into an agent-powered workflow", "Define agent roles, goals, instructions, tools, and guardrails", "Build agents that perform different parts of the work", "Ground agents in company knowledge using RAG", "Create agent handoffs and human approval points", "Use n8n to connect the workflow", "Test the complete agent fleet from beginning to end"] },
-        { title: "Day Two: Build a Voice Agent and an AI-Powered App", topics: ["Build a voice agent that can hold natural conversations", "Connect the voice agent to company knowledge and business workflows", "Define the purpose and requirements for a business application", "Use Claude Code or Codex as the application-building agent", "Watch the agent plan, design, and build the application", "Test and improve the voice agent and application", "Connect everything into one working AI-powered business system"] },
+        { title: "Part one: Build the Agent Fleet", topics: ["Turn a business process into an agent-powered workflow", "Define agent roles, goals, instructions, tools, and guardrails", "Build agents that perform different parts of the work", "Ground agents in company knowledge using RAG", "Create agent handoffs and human approval points", "Use n8n to connect the workflow", "Test the complete agent fleet from beginning to end"] },
+        { title: "Part two: Build a Voice Agent and an AI-Powered App", topics: ["Build a voice agent that can hold natural conversations", "Connect the voice agent to company knowledge and business workflows", "Define the purpose and requirements for a business application", "Use Claude Code or Codex as the application-building agent", "Watch the agent plan, design, and build the application", "Test and improve the voice agent and application", "Connect everything into one working AI-powered business system"] },
       ],
       examNote: "No exam. You earn the AI Agents and Automation™ certification, and leave with the agent fleet, voice agent, and application you built in class.",
     },
@@ -1150,13 +1150,13 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "Ship", items: ["Turn a business process into an agent-powered workflow", "Use Claude Code or Codex as the application-building agent", "Test the complete agent fleet from beginning to end", "Leave with a working AI-powered business system"] },
     ],
     ai: {
-      heading: "Two days,<br />all of them hands-on",
-      lede: "Day one is the agent fleet. Day two is the voice agent and the application. You will not spend eight hours watching demonstrations.",
+      heading: "One day,<br />all of them hands-on",
+      lede: "The first half is the agent fleet. The second half is the voice agent and the application. You will not spend four hours watching demonstrations.",
       activities: [
-        { title: "Build the agent fleet", where: "Day 1", body: "Turn a business process into specialized agents with roles, tools, RAG knowledge, handoffs, and human approvals — then connect it in n8n and test end to end." },
-        { title: "Build the voice agent", where: "Day 2", body: "Create a voice agent that can hold natural conversations and connect it to company knowledge and the workflows you built on day one." },
-        { title: "Have an agent build the app", where: "Day 2", body: "Use Claude Code or Codex as the application-building agent. Watch it plan, design, and build a working application from your requirements." },
-        { title: "Connect the whole system", where: "Day 2", body: "Bring the fleet, RAG knowledge, voice agent, and application into one working AI-powered business system." },
+        { title: "Build the agent fleet", where: "Part 1", body: "Turn a business process into specialized agents with roles, tools, RAG knowledge, handoffs, and human approvals — then connect it in n8n and test end to end." },
+        { title: "Build the voice agent", where: "Part 2", body: "Create a voice agent that can hold natural conversations and connect it to company knowledge and the workflows you built in the first half." },
+        { title: "Have an agent build the app", where: "Part 2", body: "Use Claude Code or Codex as the application-building agent. Watch it plan, design, and build a working application from your requirements." },
+        { title: "Connect the whole system", where: "Part 2", body: "Bring the fleet, RAG knowledge, voice agent, and application into one working AI-powered business system." },
       ],
       techniques: [
         "Combine <strong>GrokBot, RAG, Claude Code, Codex, n8n, and voice AI</strong>",
@@ -1168,30 +1168,30 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       responsible: RESPONSIBLE_AI,
     },
     whatsNew: [
-      { title: "A fleet, not a single chatbot", body: "Day one is specialized agents that collaborate on company work, grounded in RAG, with handoffs and approvals." },
-      { title: "Voice plus a working app", body: "Day two you build a voice agent and use Claude Code or Codex to have an agent build a working application." },
+      { title: "A fleet, not a single chatbot", body: "The first half is specialized agents that collaborate on company work, grounded in RAG, with handoffs and approvals." },
+      { title: "Voice plus a working app", body: "The second half you build a voice agent and use Claude Code or Codex to have an agent build a working application." },
       { title: "One connected system", body: "You leave with agents, knowledge, voice, and software wired into one workflow — not a pile of demos." },
     ],
     changed: [
       { title: "Not a prompting class", body: "This is not another course about prompting AI. You build a fleet, a voice agent, and an app." },
-      { title: "Eight hours, four hours a day", body: "Two live days. You build the whole time." },
+      { title: "Four hours, one day", body: "One live day. You build the whole time." },
       { title: "Current stack", body: "GrokBot, RAG, Claude Code, Codex, n8n, and voice AI." },
     ],
     stats: [
-      { value: "2", label: "Days, live and instructor-led" },
-      { value: "4", label: "Hours per day" },
-      { value: "8", label: "Hours of live training" },
+      { value: "1", label: "Day, 4 hours, live and instructor-led" },
+      { value: "4", label: "Hours of live training" },
       { value: "1", label: "Complete system: fleet, voice, and app" },
+      { value: "4", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Build a fleet of AI agents,<br />a voice agent, and a working app",
       body: [
-        "This is not another course about prompting AI. Over two live, hands-on days, you will build a connected fleet of business agents, create an AI voice agent, and use Claude Code or Codex to have an agent build a working application.",
+        "This is not another course about prompting AI. In one live, hands-on day, you will build a connected fleet of business agents, create an AI voice agent, and use Claude Code or Codex to have an agent build a working application.",
         "You’ll learn how to combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI to turn a business challenge into a functioning AI-powered system. The journey is Company Challenge → Agent Fleet → RAG Knowledge → Voice Agent → AI-Built Application → Working Business System.",
       ],
     },
     whyNow: {
-      heading: "You will not spend eight hours<br />watching demonstrations",
+      heading: "You will not spend four hours<br />watching demonstrations",
       body: "Most AI courses stop at prompting. This class is a build: a fleet of agents on company knowledge, a voice agent that can talk, and an application planned and built by Claude Code or Codex — connected into one working system.",
     },
   },
@@ -1206,8 +1206,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-workflow-automation",
     price: PRICE["ai-workflow-automation"],
-    duration: { days: "2 days", hours: "8" },
-    credits: "8 PDUs",
+    duration: { days: "1 day", hours: "4" },
+    credits: "4 PDUs",
     accreditation: {
       safe: false,
       credential: "AI Workflow Automation™",
@@ -1235,8 +1235,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       difference: "This is not a collection of disconnected exercises. You automate one complete business process from trigger to outcome.",
       outcomes: [],
       curriculumModules: [
-        { title: "Day One: Design and Build the Workflow", topics: ["Identify the business process and desired outcome", "Map the current manual workflow", "Define triggers, actions, decisions, and outputs", "Build the workflow in n8n", "Connect applications and move data between systems", "Add rules, conditions, and routing", "Test the workflow from beginning to end"] },
-        { title: "Day Two: Add AI and Make It Reliable", topics: ["Add Claude to analyze, classify, extract, and generate", "Work with APIs and webhooks", "Add human approvals and escalation paths", "Handle errors, incomplete information, and exceptions", "Add notifications, logging, and monitoring", "Improve workflow accuracy and reliability", "Run the completed automation from trigger to business outcome"] },
+        { title: "Part one: Design and Build the Workflow", topics: ["Identify the business process and desired outcome", "Map the current manual workflow", "Define triggers, actions, decisions, and outputs", "Build the workflow in n8n", "Connect applications and move data between systems", "Add rules, conditions, and routing", "Test the workflow from beginning to end"] },
+        { title: "Part two: Add AI and Make It Reliable", topics: ["Add Claude to analyze, classify, extract, and generate", "Work with APIs and webhooks", "Add human approvals and escalation paths", "Handle errors, incomplete information, and exceptions", "Add notifications, logging, and monitoring", "Improve workflow accuracy and reliability", "Run the completed automation from trigger to business outcome"] },
       ],
       examNote: "No exam. You earn the AI Workflow Automation™ certification and leave with a complete workflow you can run from trigger to business outcome.",
     },
@@ -1246,13 +1246,13 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "Run", items: ["Add Claude to classify, extract, and generate", "Keep humans in control with approvals", "Handle errors and leave an audit trail"] },
     ],
     ai: {
-      heading: "Two days,<br />all of them hands-on",
-      lede: "Day one is the workflow. Day two is AI, reliability, and a run from trigger to business outcome.",
+      heading: "One day,<br />all of them hands-on",
+      lede: "The first half is the workflow. The second half is AI, reliability, and a run from trigger to business outcome.",
       activities: [
-        { title: "Map and build the workflow", where: "Day 1", body: "Take a manual process, define triggers and decisions, and build it in n8n so work moves between systems without copy-paste." },
-        { title: "Add Claude inside the process", where: "Day 2", body: "Use Claude to classify requests, extract information, summarize, generate outputs, and support decisions in the workflow." },
-        { title: "Keep humans in control", where: "Day 2", body: "Add approval and escalation steps for sensitive, financial, or customer-facing work." },
-        { title: "Make it reliable", where: "Day 2", body: "Handle missing information, prevent duplicates, manage failures, and monitor the run." },
+        { title: "Map and build the workflow", where: "Part 1", body: "Take a manual process, define triggers and decisions, and build it in n8n so work moves between systems without copy-paste." },
+        { title: "Add Claude inside the process", where: "Part 2", body: "Use Claude to classify requests, extract information, summarize, generate outputs, and support decisions in the workflow." },
+        { title: "Keep humans in control", where: "Part 2", body: "Add approval and escalation steps for sensitive, financial, or customer-facing work." },
+        { title: "Make it reliable", where: "Part 2", body: "Handle missing information, prevent duplicates, manage failures, and monitor the run." },
       ],
       techniques: [
         "Build the workflow in <strong>n8n</strong>",
@@ -1270,14 +1270,14 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     ],
     changed: [
       { title: "Not a feature sampler", body: "You automate one complete business process from beginning to end." },
-      { title: "Eight hours, four hours a day", body: "Two live days. You build the whole time." },
+      { title: "Four hours, one day", body: "One live day. You build the whole time." },
       { title: "No traditional coding", body: "n8n, Claude, APIs, and webhooks — not a programming class." },
     ],
     stats: [
-      { value: "2", label: "Days, live and instructor-led" },
-      { value: "4", label: "Hours per day" },
-      { value: "8", label: "Hours of live training" },
+      { value: "1", label: "Day, 4 hours, live and instructor-led" },
+      { value: "4", label: "Hours of live training" },
       { value: "1", label: "Complete process, automated end to end" },
+      { value: "4", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Turn manual processes<br />into working automations",
@@ -1302,8 +1302,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-app-builder",
     price: PRICE["ai-app-builder"],
-    duration: { days: "2 days", hours: "8" },
-    credits: "8 PDUs",
+    duration: { days: "1 day", hours: "4" },
+    credits: "4 PDUs",
     accreditation: {
       safe: false,
       credential: "No-Code AI App Builder™",
@@ -1331,8 +1331,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       difference: "You will not simply build a practice app and forget it after class. You learn a repeatable process: Business Problem → App Requirements → Working Solution → Client Customization → Published App → Sellable Service.",
       outcomes: [],
       curriculumModules: [
-        { title: "Day One: Find the Opportunity and Build the App", topics: ["Identify a valuable small-business problem", "Define the customer and desired business outcome", "Turn the problem into app requirements", "Generate the initial application", "Build the screens, navigation, and user experience", "Add forms, data, and core functionality", "Complete the first working version"] },
-        { title: "Day Two: Customize, Launch, and Sell", topics: ["Add business rules and advanced features", "Add user accounts and permissions", "Connect external tools and services", "Customize the app for a specific business", "Improve the design and user experience", "Test and publish the finished application", "Create a client-ready demonstration and service offer"] },
+        { title: "Part one: Find the Opportunity and Build the App", topics: ["Identify a valuable small-business problem", "Define the customer and desired business outcome", "Turn the problem into app requirements", "Generate the initial application", "Build the screens, navigation, and user experience", "Add forms, data, and core functionality", "Complete the first working version"] },
+        { title: "Part two: Customize, Launch, and Sell", topics: ["Add business rules and advanced features", "Add user accounts and permissions", "Connect external tools and services", "Customize the app for a specific business", "Improve the design and user experience", "Test and publish the finished application", "Create a client-ready demonstration and service offer"] },
       ],
       examNote: "No exam. You earn the No-Code AI App Builder™ certification and leave with a published application and a service offer you can sell.",
     },
@@ -1342,13 +1342,13 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "Sell", items: ["Test realistic user scenarios and publish the app", "Demonstrate the business value", "Package the build as a repeatable client service"] },
     ],
     ai: {
-      heading: "Two days,<br />all of them hands-on",
-      lede: "Day one is the opportunity and the first working version. Day two is customization, launch, and a service you can sell.",
+      heading: "One day,<br />all of them hands-on",
+      lede: "The first half is the opportunity and the first working version. The second half is customization, launch, and a service you can sell.",
       activities: [
-        { title: "Find the opportunity", where: "Day 1", body: "Identify a valuable small-business problem, define the customer and outcome, and turn it into app requirements." },
-        { title: "Build the first version", where: "Day 1", body: "Generate the application, build screens and navigation, and add forms, data, and core functionality." },
-        { title: "Customize for a client", where: "Day 2", body: "Add business rules, users, permissions, and integrations, then brand the app for a specific business." },
-        { title: "Publish and package", where: "Day 2", body: "Test, publish, demonstrate the finished product, and structure it as a client-ready service offer." },
+        { title: "Find the opportunity", where: "Part 1", body: "Identify a valuable small-business problem, define the customer and outcome, and turn it into app requirements." },
+        { title: "Build the first version", where: "Part 1", body: "Generate the application, build screens and navigation, and add forms, data, and core functionality." },
+        { title: "Customize for a client", where: "Part 2", body: "Add business rules, users, permissions, and integrations, then brand the app for a specific business." },
+        { title: "Publish and package", where: "Part 2", body: "Test, publish, demonstrate the finished product, and structure it as a client-ready service offer." },
       ],
       techniques: [
         "Use an <strong>AI-powered no-code platform</strong> to generate the app",
@@ -1373,14 +1373,14 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     ],
     changed: [
       { title: "Not a practice app you abandon", body: "You finish with a published application and a client-ready demonstration." },
-      { title: "Eight hours, four hours a day", body: "Two live days. You build the whole time." },
+      { title: "Four hours, one day", body: "One live day. You build the whole time." },
       { title: "No coding required", body: "AI-powered no-code tools, not a programming class." },
     ],
     stats: [
-      { value: "2", label: "Days, live and instructor-led" },
-      { value: "4", label: "Hours per day" },
-      { value: "8", label: "Hours of live training" },
+      { value: "1", label: "Day, 4 hours, live and instructor-led" },
+      { value: "4", label: "Hours of live training" },
       { value: "1", label: "Working app, ready to publish" },
+      { value: "4", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Build apps you can sell,<br />or use to grow your own business",
@@ -1405,8 +1405,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/generative-ai-project-managers",
     price: PRICE["generative-ai-project-managers"],
-    duration: { days: "2 days", hours: "8" },
-    credits: "8 PDUs",
+    duration: { days: "1 day", hours: "4" },
+    credits: "4 PDUs",
     accreditation: {
       safe: false,
       credential: "Generative AI for Project Managers\u2122, issued through Accredible",
@@ -1447,7 +1447,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
         { title: "Ethical Considerations in AI Implementation", topics: ["Data handling and confidentiality", "Bias and fairness in project decisions", "Transparency with your team and client"] },
         { title: "Future Trends and AI Evolution in Project Management", topics: ["Where the tooling is heading", "Preparing your practice", "Building an adoption plan"] },
       ],
-      examNote: "No exam. You leave with the Generative AI for Project Managers\u2122 certification, issued through Accredible, 8 PDUs, and a prompt library covering every stage of the project lifecycle.",
+      examNote: "No exam. You leave with the Generative AI for Project Managers\u2122 certification, issued through Accredible, 4 PDUs, and a prompt library covering every stage of the project lifecycle.",
     },
     outcomeGroups: [
       { title: "Plan and forecast", items: ["Draft plans, work breakdowns, and schedules with AI support", "Model costs and explain budget variance", "Surface risks a register missed and draft mitigations", "Structure options and trade-offs for a real decision"] },
@@ -1490,10 +1490,10 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "An adoption plan", body: "The final module turns the course into a plan for your own practice." },
     ],
     stats: [
-      { value: "2", label: "Days, live and instructor-led" },
+      { value: "1", label: "Day, 4 hours, live and instructor-led" },
       { value: "12", label: "Modules across the project lifecycle" },
       { value: "1", label: "Full module on ethics, bias, and confidentiality" },
-      { value: "8", label: "PDUs toward renewal" },
+      { value: "4", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "AI applied to the job<br />a PM actually does",
@@ -1512,14 +1512,14 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
   "certified-ai-product-manager": {
     slug: "certified-ai-product-manager",
     version: "2026",
-    subtitle: "Ship a working app in two days",
+    subtitle: "Ship a working app in one day",
     coverTitle: { main: "Certified AI", accent: "Product Manager" },
     badge: "/Logo_AI_Product_Manager.png",
     band: BAND,
     path: "/courses/certified-ai-product-manager",
     price: PRICE["certified-ai-product-manager"],
-    duration: { days: "2 days", hours: "8" },
-    credits: "8 PDUs",
+    duration: { days: "1 day", hours: "4" },
+    credits: "4 PDUs",
     accreditation: {
       safe: false,
       credential: "Certified AI Product Manager\u2122, issued through Accredible",
@@ -1543,7 +1543,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     industries: INDUSTRIES,
     landing: {
       crumb: "AI Product Manager",
-      lede: "Eight modules that take one idea from a blank page to a deployed, working application — built by you, with AI, in two days.",
+      lede: "Eight modules that take one idea from a blank page to a deployed, working application — built by you, with AI, in one day.",
       difference: "Most AI product courses teach you to talk about AI products. This one has you ship one, then make the product calls you only face once something is actually running.",
       outcomes: [],
       curriculumModules: [
@@ -1565,7 +1565,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     ],
     ai: {
       heading: "You leave with<br />a live application",
-      lede: "This is a building course. By the end of day two your product is deployed and you are demoing it to the room from a link.",
+      lede: "This is a building course. By the end of the day your product is deployed and you are demoing it to the room from a link.",
       activities: [
         { title: "Scope to something finishable", where: "Module 1", body: "Pick an idea and cut it down to the one job it does — the single hardest product skill, practised before any code exists." },
         { title: "Put AI in the product", where: "Module 4", body: "Decide where AI genuinely improves the product rather than decorating it, wire the model in, and handle failure and cost." },
@@ -1589,18 +1589,18 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     changed: [
       { title: "Building over theory", body: "Eight modules, and six of them have you building rather than discussing." },
       { title: "AI where it earns its place", body: "Module 4 is explicit that AI goes in where it improves the product, not everywhere." },
-      { title: "Deploy on day two", body: "The app goes live in the session, and you demo it from a shareable link." },
+      { title: "Deploy the same day", body: "The app goes live in the session, and you demo it from a shareable link." },
     ],
     stats: [
-      { value: "2", label: "Days, live and instructor-led" },
+      { value: "1", label: "Day, 4 hours, live and instructor-led" },
       { value: "8", label: "Modules from blank page to deployed app" },
       { value: "1", label: "Working application you leave holding" },
-      { value: "8", label: "PDUs toward renewal" },
+      { value: "4", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Stop specifying products.<br />Build one",
       body: [
-        "Two days that take a single idea from a blank page to a deployed application. You scope it down to something finishable, stand up the first working version, add data and authentication, put AI where it genuinely helps, and deploy it live.",
+        "One day that takes a single idea from a blank page to a deployed application. You scope it down to something finishable, stand up the first working version, add data and authentication, put AI where it genuinely helps, and deploy it live.",
         "The last three modules are the ones product people remember: the calls you only make with a running build in front of you, demoing something real, and changing how you brief engineering once you have built a thing yourself.",
       ],
     },
@@ -1727,8 +1727,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-driven-scrum-master",
     price: PRICE["ai-driven-scrum-master"],
-    duration: { days: "2 days", hours: "8" },
-    credits: "8 PDUs",
+    duration: { days: "1 day", hours: "4" },
+    credits: "4 PDUs",
     accreditation: {
       safe: false,
       credential: "AI-Driven Scrum Master\u2122, issued through Accredible",
@@ -1753,13 +1753,13 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     // No `landing`: the site's catalog entry is the source for lede, outcomes,
     // the twelve-module curriculum, and the certification note.
     outcomeGroups: [
-      { title: "Day 1 — AI skills", items: ["Know what AI should and should not do in the Scrum Master role", "Put AI on sprint data: blockers, aging work, carryover, dependencies, and trends", "Run Planning, Daily Scrum, Review, and Retro with AI in the preparation, not the room", "Raise story quality, acceptance criteria, splitting, and readiness before refinement"] },
-      { title: "Day 2 — Skills and workflows", items: ["Turn repeatable Scrum Master work into reusable AI skills", "Build a sprint health skill that produces risks, blockers, and recommended actions", "Design workflows: trigger, AI analysis, decision, action", "Automate sprint summaries, blocker tracking, action follow-up, and stakeholder updates"] },
+      { title: "Part 1 — AI skills", items: ["Know what AI should and should not do in the Scrum Master role", "Put AI on sprint data: blockers, aging work, carryover, dependencies, and trends", "Run Planning, Daily Scrum, Review, and Retro with AI in the preparation, not the room", "Raise story quality, acceptance criteria, splitting, and readiness before refinement"] },
+      { title: "Part 2 — Skills and workflows", items: ["Turn repeatable Scrum Master work into reusable AI skills", "Build a sprint health skill that produces risks, blockers, and recommended actions", "Design workflows: trigger, AI analysis, decision, action", "Automate sprint summaries, blocker tracking, action follow-up, and stakeholder updates"] },
       { title: "What you leave with", items: ["A working AI Scrum Master system, built on your own team", "Facilitation and retrospective skills you reuse every sprint", "A clear line on where human judgment stays in the seat", "The AI-Driven Scrum Master\u2122 certification, issued through Accredible"] },
     ],
     ai: {
-      heading: "Day 1 is skills.<br />Day 2 is the system.",
-      lede: "Twelve modules across two days. Day 1 puts AI on the work a Scrum Master already runs. Day 2 turns that work into reusable skills and automated workflows, and closes on a capstone you take back to your team.",
+      heading: "The first half is skills.<br />The second half is the system.",
+      lede: "Twelve modules in one day. The first half puts AI on the work a Scrum Master already runs. The second half turns that work into reusable skills and automated workflows, and closes on a capstone you take back to your team.",
       activities: [
         { title: "Sprint & team intelligence", where: "Module 3", body: "Analyze sprint data for blockers, aging work, carryover, dependencies, and trends." },
         { title: "Sprint health skill", where: "Module 8", body: "Build a skill that reads sprint information and produces risks, blockers, trends, and recommended actions." },
@@ -1783,8 +1783,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       },
     },
     whatsNew: [
-      { title: "Two days, 4 hours each", body: "Eight live hours — long enough to build the system, short enough to still do your job that week." },
-      { title: "Reusable AI skills", body: "Day 2 turns repeatable Scrum Master work into skills you use again next sprint." },
+      { title: "One day, 4 hours", body: "Four live hours — long enough to build the system, short enough to still do your job that week." },
+      { title: "Reusable AI skills", body: "The second half turns repeatable Scrum Master work into skills you use again next sprint." },
       { title: "A capstone you keep", body: "Your AI Scrum Master system, built on your own team." },
     ],
     changed: [
@@ -1793,16 +1793,16 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "Judgment first", body: "Module 1 is what AI should and should not do in the role." },
     ],
     stats: [
-      { value: "2", label: "Days, 4 hours per day" },
+      { value: "1", label: "Day, 4 hours" },
       { value: "12", label: "Modules across skills and workflows" },
       { value: "1", label: "Capstone system for your own team" },
-      { value: "8", label: "PDUs toward renewal" },
+      { value: "4", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "The Scrum Master job,<br />rebuilt with AI",
       body: [
-        "Day 1 is the Scrum Master week with AI in the loop: judgment, prompting, sprint intelligence, every Scrum event, backlog quality, and coaching.",
-        "Day 2 is where you stop doing it by hand — reusable skills, automated workflows, and a capstone you take back to your team. You leave with the AI-Driven Scrum Master\u2122 certification, issued through Accredible. There is no exam.",
+        "The first half is the Scrum Master week with AI in the loop: judgment, prompting, sprint intelligence, every Scrum event, backlog quality, and coaching.",
+        "The second half is where you stop doing it by hand — reusable skills, automated workflows, and a capstone you take back to your team. You leave with the AI-Driven Scrum Master\u2122 certification, issued through Accredible. There is no exam.",
       ],
     },
     whyNow: {

@@ -57,6 +57,7 @@ const COURSE_SUMMARY_TITLE: Record<string, string> = {
 function durationPhrase(label: string): string {
   if (/3-Day/i.test(label)) return "three-day";
   if (/Half-Day/i.test(label)) return "half-day";
+  if (/1-Day/i.test(label)) return "one-day";
   return "two-day";
 }
 

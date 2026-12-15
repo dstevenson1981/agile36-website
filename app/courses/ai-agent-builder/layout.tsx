@@ -13,7 +13,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: courseTitle("ai-agent-builder"),
   description:
-    "Build a fleet of AI agents, a voice agent, and a working app in two live days. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 8 hours, 4 hours per day. Rated 4.9/5 from Agile36 learners.",
+    "Build a fleet of AI agents, a voice agent, and a working app in one live day. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 4 hours. Rated 4.9/5 from Agile36 learners.",
   keywords: [
     "No-code AI agents",
     "AI automation",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     images: [...DEFAULT_OG_IMAGES],
     title: courseOgTitle("ai-agent-builder"),
     description:
-      "Build a fleet of AI agents, a voice agent, and a working app in two live days. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 8 hours, 4 hours per day.",
+      "Build a fleet of AI agents, a voice agent, and a working app in one live day. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 4 hours.",
     type: "website",
     url: "https://www.agile36.com/courses/ai-agent-builder",
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: courseLong("ai-agent-builder"),
     description:
-      "Build a fleet of AI agents, a voice agent, and a working app. GrokBot, RAG, Claude Code, Codex, n8n, and voice AI. 8 hours over two days.",
+      "Build a fleet of AI agents, a voice agent, and a working app. GrokBot, RAG, Claude Code, Codex, n8n, and voice AI. 4 hours in one day.",
   },
   alternates: {
     canonical: "https://www.agile36.com/courses/ai-agent-builder",
@@ -62,7 +62,7 @@ export default async function AIAgentBuilderLayout({
       schedulePath: "/courses/ai-agent-builder/schedule",
       courseDisplayName: "No-Code AI Agents & Automation™ Certification Training",
       description:
-        "This is not another course about prompting AI. Over two live, hands-on days you build a connected fleet of business agents, an AI voice agent, and a working application planned and built by Claude Code or Codex — using GrokBot, RAG, n8n, and voice AI.",
+        "This is not another course about prompting AI. In one live, hands-on day you build a connected fleet of business agents, an AI voice agent, and a working application planned and built by Claude Code or Codex — using GrokBot, RAG, n8n, and voice AI.",
       teaches: [
         "Building a fleet of specialized agents",
         "Grounding agents in company knowledge with RAG",

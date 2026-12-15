@@ -12,7 +12,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: courseTitle("certified-ai-product-manager"),
-  description: "2026 live cohorts: Build and ship a working app in class. Certified AI Product Manager™ is a 2-day build course — Cursor, v0, Bolt, Lovable — not a lecture on using AI across the product lifecycle. Rated 4.9/5 from Agile36 learners.",
+  description: "2026 live cohorts: Build and ship a working app in class. Certified AI Product Manager™ is a 1-day build course — Cursor, v0, Bolt, Lovable — not a lecture on using AI across the product lifecycle. Rated 4.9/5 from Agile36 learners.",
   keywords: [
     "AI Product Manager",
     "AI Product Management",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [...DEFAULT_OG_IMAGES],
     title: courseOgTitle("certified-ai-product-manager"),
-    description: "2026: Leave class with a working app you built. Certified AI Product Manager™ is a 2-day build course, not a lifecycle lecture.",
+    description: "2026: Leave class with a working app you built. Certified AI Product Manager™ is a 1-day build course, not a lifecycle lecture.",
     type: "website",
     url: "https://www.agile36.com/courses/certified-ai-product-manager",
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     images: [...DEFAULT_TWITTER_IMAGES],
     card: "summary_large_image",
     title: courseLong("certified-ai-product-manager"),
-    description: "2026: Build and ship a working app in two days. Certified AI Product Manager™.",
+    description: "2026: Build and ship a working app in one day. Certified AI Product Manager™.",
   },
   alternates: {
     canonical: "https://www.agile36.com/courses/certified-ai-product-manager",
@@ -58,7 +58,7 @@ export default async function CertifiedAIProductManagerLayout({
       schedulePath: "/courses/certified-ai-product-manager/schedule",
       courseDisplayName: "Certified AI Product Manager™ Certification Training",
       description:
-        "Certified AI Product Manager is a 2-day build class. Product managers ship a working app with Cursor, v0, Bolt, and Lovable, put an AI feature inside the product, deploy a live URL, and demo it. This is not a course on using AI across the product lifecycle.",
+        "Certified AI Product Manager is a 1-day build class. Product managers ship a working app with Cursor, v0, Bolt, and Lovable, put an AI feature inside the product, deploy a live URL, and demo it. This is not a course on using AI across the product lifecycle.",
       teaches: [
         "Shipping a working app in class",
         "Building with Cursor, v0, Bolt, and Lovable",

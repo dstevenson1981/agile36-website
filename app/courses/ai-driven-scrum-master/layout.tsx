@@ -12,7 +12,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: courseTitle("ai-driven-scrum-master"),
-  description: "2026 live cohorts: Two days, 4 hours per day. Build reusable AI skills and automated Scrum workflows, then leave with the AI-Driven Scrum Master™ certification issued through Accredible. Rated 4.9/5 from Agile36 learners.",
+  description: "2026 live cohorts: One day, 4 hours. Build reusable AI skills and automated Scrum workflows, then leave with the AI-Driven Scrum Master™ certification issued through Accredible. Rated 4.9/5 from Agile36 learners.",
   keywords: [
     "AI-Driven Scrum Master",
     "AI Scrum Master",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [...DEFAULT_OG_IMAGES],
     title: courseOgTitle("ai-driven-scrum-master"),
-    description: "2026: Two days, 4 hours per day. Build reusable AI skills and automated Scrum workflows. Leave with the AI-Driven Scrum Master™ certification.",
+    description: "2026: One day, 4 hours. Build reusable AI skills and automated Scrum workflows. Leave with the AI-Driven Scrum Master™ certification.",
     type: "website",
     url: "https://www.agile36.com/courses/ai-driven-scrum-master",
   },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     images: [...DEFAULT_TWITTER_IMAGES],
     card: "summary_large_image",
     title: courseLong("ai-driven-scrum-master"),
-    description: "2026: Two days, 4 hours per day. Build reusable AI skills and automated Scrum workflows. Leave with the AI-Driven Scrum Master™ certification.",
+    description: "2026: One day, 4 hours. Build reusable AI skills and automated Scrum workflows. Leave with the AI-Driven Scrum Master™ certification.",
   },
   alternates: {
     canonical: "https://www.agile36.com/courses/ai-driven-scrum-master",
@@ -58,7 +58,7 @@ export default async function AIDrivenScrumMasterLayout({
       schedulePath: "/courses/ai-driven-scrum-master/schedule",
       courseDisplayName: "AI-Driven Scrum Master™ Certification Training",
       description:
-        "Live two-day AI-Driven Scrum Master™ certification. Day 1 is AI skills for Scrum Masters. Day 2 is reusable skills, automated workflows, and a capstone system. Issued through Accredible. No exam.",
+        "Live one-day AI-Driven Scrum Master™ certification. The first half is AI skills for Scrum Masters. The second half is reusable skills, automated workflows, and a capstone system. Issued through Accredible. No exam.",
       teaches: [
         "The AI-Empowered Scrum Master",
         "Working Effectively with AI",

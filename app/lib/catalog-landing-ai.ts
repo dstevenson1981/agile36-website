@@ -5,7 +5,6 @@ import {
 } from "@/app/lib/catalog-landing";
 import { COURSE_BROCHURE_HREF } from "@/app/lib/course-brochures";
 
-const DURATION_2_FOUR = "2-Day Live Online · 4 Hours Per Day";
 const DURATION_1_FOUR = "1-Day Live Online · 4 Hours";
 const DURATION_HALF = "Half-Day Live Online · 4 Hours";
 
@@ -106,17 +105,17 @@ export const aiAgentBuilder: CatalogLandingContent = {
   crumb: "No-Code AI Agents",
   title: "No-Code AI Agents™ Certification Training",
   lede:
-    "Two live days. You build agents that do company work — then connect them so the work actually moves.",
+    "One live day. You build agents that do company work — then connect them so the work actually moves.",
   summary:
-    "This is a build class, not a prompting class. Day 1 you turn a real business process into a fleet of specialized agents, ground them in company knowledge with RAG, and wire the handoffs in n8n. Day 2 you add a voice agent that can hold a conversation, then use Claude Code or Codex to have an agent plan, design, and build a working application. You leave with one connected system: fleet, knowledge, voice, and software.",
+    "This is a build class, not a prompting class. You turn a real business process into a fleet of specialized agents, ground them in company knowledge with RAG, and wire the handoffs in n8n. Then you add a voice agent that can hold a conversation, then use Claude Code or Codex to have an agent plan, design, and build a working application. You leave with one connected system: fleet, knowledge, voice, and software.",
   badgeSrc: "/Logo_Agents.png",
   badgeAlt: "No-Code AI Agents™ certification",
   cardTitle: "No-Code AI Agents™ Certification",
-  durationLabel: DURATION_2_FOUR,
+  durationLabel: DURATION_1_FOUR,
   includesLine:
-    "Includes No-Code AI Agents™ certification (Accredible), live training, and 8 PDUs.",
+    "Includes No-Code AI Agents™ certification (Accredible), live training, and 4 PDUs.",
   highlights: [
-    "8 hours live over two days — 4 hours per day",
+    "4 hours live — one day",
     "Build the agent fleet, voice agent, and working app in class",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -127,7 +126,7 @@ export const aiAgentBuilder: CatalogLandingContent = {
   attemptsLine: "No-Code AI Agents™ certificate included — issued through Accredible.",
   certificationEyebrow: "Certification included",
   curriculumLede:
-    "Day 1 is the agent fleet and the automation that connects it. Day 2 is the voice agent and the working app. That is the class — not the title.",
+    "The first half is the agent fleet and the automation that connects it. The second half is the voice agent and the working app. That is the class — not the title.",
   summaryTitle: "A fleet, a voice agent, and a working app",
   safePartner: false,
   whyOtherLabel: "Other AI agent classes",
@@ -140,8 +139,8 @@ export const aiAgentBuilder: CatalogLandingContent = {
     },
     {
       check: "Automation is in the agenda",
-      usLead: "Day 1 you wire the fleet in n8n with handoffs and approvals.",
-      usRest: "Day 2 you connect voice and the application into the same workflow.",
+      usLead: "You wire the fleet in n8n with handoffs and approvals.",
+      usRest: "Then you connect voice and the application into the same workflow.",
       other: "Automation is often a marketing word on the title, not a module.",
     },
     {
@@ -163,7 +162,7 @@ export const aiAgentBuilder: CatalogLandingContent = {
   ],
   curriculum: [
     {
-      day: "Day 1",
+      day: "Part 1",
       focus: "Build the agent fleet and the automation",
       modules: [
         {
@@ -201,7 +200,7 @@ export const aiAgentBuilder: CatalogLandingContent = {
       ],
     },
     {
-      day: "Day 2",
+      day: "Part 2",
       focus: "Voice agent and a working app",
       modules: [
         {
@@ -269,18 +268,18 @@ export const aiAgentBuilder: CatalogLandingContent = {
     datesTitle: "Upcoming AI Agents dates",
     certName: "No-Code AI Agents™ certification",
     includes:
-      "The course price includes live training, course materials, the No-Code AI Agents™ certification issued through Accredible, and 8 PDUs.",
+      "The course price includes live training, course materials, the No-Code AI Agents™ certification issued through Accredible, and 4 PDUs.",
     exam: [
       ...NO_EXAM,
       {
         q: "What do I leave with?",
-        a: "An agent fleet on company knowledge, a voice agent, a working application, the n8n workflow that connects them, 8 PDUs, and the certification.",
+        a: "An agent fleet on company knowledge, a voice agent, a working application, the n8n workflow that connects them, 4 PDUs, and the certification.",
       },
     ],
     generic: [
       {
         q: "What is the No-Code AI Agents™ Certification Training?",
-        a: "A live two-day class (4 hours per day, 8 hours total). Day 1 you build the agent fleet and automate the connections. Day 2 you add a voice agent and have an agent build a working app. You leave certified.",
+        a: "A live one-day class (4 hours). You build the agent fleet and automate the connections. Then you add a voice agent and have an agent build a working app. You leave certified.",
       },
       {
         q: "Do I need to know how to code?",
@@ -288,7 +287,7 @@ export const aiAgentBuilder: CatalogLandingContent = {
       },
       {
         q: "How long is the course?",
-        a: "Two days, 4 hours per day, 8 hours total.",
+        a: "One day, 4 hours.",
       },
     ],
   }),
@@ -299,17 +298,17 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
   crumb: "AI Workflow Automation",
   title: "AI Workflow Automation™ Certification Training",
   lede:
-    "Two live days. You take one manual process and leave with a running automation — n8n, Claude, APIs, and webhooks.",
+    "One live day. You take one manual process and leave with a running automation — n8n, Claude, APIs, and webhooks.",
   summary:
-    "Day 1 you map the work and build the workflow in n8n. Day 2 you add Claude inside the process, connect APIs and webhooks, put humans on approvals, and handle errors. You run it from trigger to business outcome before you leave.",
+    "You map the work and build the workflow in n8n. Then you add Claude inside the process, connect APIs and webhooks, put humans on approvals, and handle errors. You run it from trigger to business outcome before you leave.",
   badgeSrc: "/Logo_AI_Workflow_Automation.png",
   badgeAlt: "AI Workflow Automation™ certification",
   cardTitle: "AI Workflow Automation™ Certification",
-  durationLabel: DURATION_2_FOUR,
+  durationLabel: DURATION_1_FOUR,
   includesLine:
-    "Includes AI Workflow Automation™ certification (Accredible), live training, and 8 PDUs.",
+    "Includes AI Workflow Automation™ certification (Accredible), live training, and 4 PDUs.",
   highlights: [
-    "8 hours live over two days — 4 hours per day",
+    "4 hours live — one day",
     "Automate one complete process from trigger to outcome",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -320,7 +319,7 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
   attemptsLine: "AI Workflow Automation™ certificate included — issued through Accredible.",
   certificationEyebrow: "Certification included",
   curriculumLede:
-    "Day 1 is the workflow. Day 2 is AI, reliability, and a run from trigger to outcome.",
+    "The first half is the workflow. The second half is AI, reliability, and a run from trigger to outcome.",
   summaryTitle: "From a manual process to a working automation",
   safePartner: false,
   whyOtherLabel: "Other automation classes",
@@ -356,7 +355,7 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
   ],
   curriculum: [
     {
-      day: "Day 1",
+      day: "Part 1",
       focus: "Design and build the workflow",
       modules: [
         {
@@ -386,7 +385,7 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
       ],
     },
     {
-      day: "Day 2",
+      day: "Part 2",
       focus: "Add AI and make it reliable",
       modules: [
         {
@@ -446,12 +445,12 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
     datesTitle: "Upcoming Workflow Automation dates",
     certName: "AI Workflow Automation™ certification",
     includes:
-      "The course price includes live training, course materials, the AI Workflow Automation™ certification issued through Accredible, and 8 PDUs.",
+      "The course price includes live training, course materials, the AI Workflow Automation™ certification issued through Accredible, and 4 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is AI Workflow Automation™ Certification Training?",
-        a: "A live two-day class (4 hours per day, 8 hours total). You map a manual process, build it in n8n, add Claude, connect APIs and webhooks, and run it from trigger to outcome.",
+        a: "A live one-day class (4 hours). You map a manual process, build it in n8n, add Claude, connect APIs and webhooks, and run it from trigger to outcome.",
       },
       {
         q: "Do I need programming experience?",
@@ -466,17 +465,17 @@ export const aiAppBuilder: CatalogLandingContent = {
   crumb: "No-Code AI App Builder",
   title: "No-Code AI App Builder™ Certification Training",
   lede:
-    "Two live days. You turn a real business problem into a working application you can sell or use — without writing code.",
+    "One live day. You turn a real business problem into a working application you can sell or use — without writing code.",
   summary:
-    "Day 1 you find the opportunity, write requirements, and get the first working version on screen. Day 2 you add users, rules, and integrations, customize it for a specific business, publish it, and package it as a service you can sell.",
+    "You find the opportunity, write requirements, and get the first working version on screen. Then you add users, rules, and integrations, customize it for a specific business, publish it, and package it as a service you can sell.",
   badgeSrc: "/Logo_AI_App_Builder.png",
   badgeAlt: "No-Code AI App Builder™ certification",
   cardTitle: "No-Code AI App Builder™ Certification",
-  durationLabel: DURATION_2_FOUR,
+  durationLabel: DURATION_1_FOUR,
   includesLine:
-    "Includes No-Code AI App Builder™ certification (Accredible), live training, and 8 PDUs.",
+    "Includes No-Code AI App Builder™ certification (Accredible), live training, and 4 PDUs.",
   highlights: [
-    "8 hours live over two days — 4 hours per day",
+    "4 hours live — one day",
     "Publish a working app and a client-ready offer",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -487,7 +486,7 @@ export const aiAppBuilder: CatalogLandingContent = {
   attemptsLine: "No-Code AI App Builder™ certificate included — issued through Accredible.",
   certificationEyebrow: "Certification included",
   curriculumLede:
-    "Day 1 is the opportunity and the first working version. Day 2 is customize, publish, and sell.",
+    "The first half is the opportunity and the first working version. The second half is customize, publish, and sell.",
   summaryTitle: "Build apps you can sell — or use",
   safePartner: false,
   whyOtherLabel: "Other no-code classes",
@@ -506,7 +505,7 @@ export const aiAppBuilder: CatalogLandingContent = {
     },
     {
       check: "Built to sell",
-      usLead: "Day 2 packages the build as a repeatable service.",
+      usLead: "The second half packages the build as a repeatable service.",
       usRest: "One successful app becomes an offer, not a one-off.",
       other: "Shipping is usually treated as extra credit.",
     },
@@ -523,7 +522,7 @@ export const aiAppBuilder: CatalogLandingContent = {
   ],
   curriculum: [
     {
-      day: "Day 1",
+      day: "Part 1",
       focus: "Find the opportunity and build the app",
       modules: [
         {
@@ -545,7 +544,7 @@ export const aiAppBuilder: CatalogLandingContent = {
       ],
     },
     {
-      day: "Day 2",
+      day: "Part 2",
       focus: "Customize, launch, and sell",
       modules: [
         {
@@ -583,7 +582,7 @@ export const aiAppBuilder: CatalogLandingContent = {
       name: "James Okonkwo",
       role: "Small-business owner",
       review:
-        "We replaced a spreadsheet process with a working app in two days. I am using it, not demoing it.",
+        "We replaced a spreadsheet process with a working app in one day. I am using it, not demoing it.",
     },
     {
       name: "Sofia Patel",
@@ -597,12 +596,12 @@ export const aiAppBuilder: CatalogLandingContent = {
     datesTitle: "Upcoming App Builder dates",
     certName: "No-Code AI App Builder™ certification",
     includes:
-      "The course price includes live training, course materials, the No-Code AI App Builder™ certification issued through Accredible, and 8 PDUs.",
+      "The course price includes live training, course materials, the No-Code AI App Builder™ certification issued through Accredible, and 4 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is No-Code AI App Builder™ Certification Training?",
-        a: "A live two-day class (4 hours per day, 8 hours total). You turn a business problem into a published application and a service offer, without writing code.",
+        a: "A live one-day class (4 hours). You turn a business problem into a published application and a service offer, without writing code.",
       },
       {
         q: "Do I need to know how to code?",
@@ -617,17 +616,17 @@ export const certifiedAiProductManager: CatalogLandingContent = {
   crumb: "AI Product Manager",
   title: "Certified AI Product Manager™ Certification Training",
   lede:
-    "Two days, 4 hours per day. You take one idea from a blank page to a deployed application — then make the product calls you only face once it is running.",
+    "One day, 4 hours. You take one idea from a blank page to a deployed application — then make the product calls you only face once it is running.",
   summary:
     "Eight modules. You scope an idea that can finish, stand up the first version, add data and auth, put AI where it actually helps, deploy it live, and demo it from a link. The last modules are the ones product people remember: cutting scope against a running build, and changing how you brief engineering.",
   badgeSrc: "/Logo_AI_Product_Manager.png",
   badgeAlt: "Certified AI Product Manager™ certification",
   cardTitle: "Certified AI Product Manager™",
-  durationLabel: DURATION_2_FOUR,
+  durationLabel: DURATION_1_FOUR,
   includesLine:
-    "Includes Certified AI Product Manager™ certification (Accredible), live training, and 8 PDUs.",
+    "Includes Certified AI Product Manager™ certification (Accredible), live training, and 4 PDUs.",
   highlights: [
-    "8 hours live over two days — 4 hours per day",
+    "4 hours live — one day",
     "Ship a working app and demo it from a live link",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -674,7 +673,7 @@ export const certifiedAiProductManager: CatalogLandingContent = {
   ],
   curriculum: [
     {
-      day: "Day 1",
+      day: "Part 1",
       focus: "From idea to a working version",
       modules: [
         {
@@ -696,7 +695,7 @@ export const certifiedAiProductManager: CatalogLandingContent = {
       ],
     },
     {
-      day: "Day 2",
+      day: "Part 2",
       focus: "Finish, deploy, and take it back",
       modules: [
         {
@@ -748,12 +747,12 @@ export const certifiedAiProductManager: CatalogLandingContent = {
     datesTitle: "Upcoming AI Product Manager dates",
     certName: "Certified AI Product Manager™ certification",
     includes:
-      "The course price includes live training, course materials, the Certified AI Product Manager™ certification issued through Accredible, and 8 PDUs.",
+      "The course price includes live training, course materials, the Certified AI Product Manager™ certification issued through Accredible, and 4 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is Certified AI Product Manager™ Certification Training?",
-        a: "A live two-day class (4 hours per day, 8 hours total). You take one idea to a deployed application and leave certified.",
+        a: "A live one-day class (4 hours). You take one idea to a deployed application and leave certified.",
       },
       {
         q: "Do I need an engineering background?",
@@ -770,7 +769,7 @@ export const certifiedGenaiPractitioner: CatalogLandingContent = {
   lede:
     "A half day. Core GenAI, prompting, responsible use, and practical applications — enough judgment to use the tools at work.",
   summary:
-    "Four modules: how generative AI works, prompt engineering you can reuse, ethics and responsible implementation, then practical applications in content, analysis, service, and process work. Built for people who need a foundation, not a two-day build class.",
+    "Four modules: how generative AI works, prompt engineering you can reuse, ethics and responsible implementation, then practical applications in content, analysis, service, and process work. Built for people who need a foundation, not a full build class.",
   badgeSrc: "/Logo_GenAI_Practitioner.png",
   badgeAlt: "Certified GenAI Practitioner™ certification",
   cardTitle: "Certified GenAI Practitioner™",
@@ -972,7 +971,7 @@ export const executiveGenaiLeadership: CatalogLandingContent = {
   ],
   curriculum: [
     {
-      day: "Day 1",
+      day: "One day",
       focus: "Opportunity through to capstone",
       modules: [
         { title: "1. Introduction to Generative AI for Leaders", topics: ["What generative AI means for performance", "How AI creates measurable value", "Separating capability from hype"] },
@@ -1056,17 +1055,17 @@ export const generativeAiProjectManagers: CatalogLandingContent = {
   crumb: "GenAI for PMs",
   title: "Generative AI for Project Managers™ Certification Training",
   lede:
-    "Two days, 4 hours per day. Twelve modules taking generative AI through the project lifecycle you already run.",
+    "One day, 4 hours. Twelve modules taking generative AI through the project lifecycle you already run.",
   summary:
     "Planning, collaboration, risk, budget, stakeholders, quality, Agile practices, and a full module on ethics. Every module lands on an artefact a PM already owns: a schedule, a register, a forecast, a status update. You leave with a prompt library and an adoption plan.",
   badgeSrc: "/Logo_GenAI_Project_Managers.png",
   badgeAlt: "Generative AI for Project Managers™ certification",
   cardTitle: "Generative AI for Project Managers™",
-  durationLabel: DURATION_2_FOUR,
+  durationLabel: DURATION_1_FOUR,
   includesLine:
-    "Includes Generative AI for Project Managers™ certification (Accredible), live training, and 8 PDUs.",
+    "Includes Generative AI for Project Managers™ certification (Accredible), live training, and 4 PDUs.",
   highlights: [
-    "8 hours live over two days — 4 hours per day",
+    "4 hours live — one day",
     "Twelve modules across the project lifecycle",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -1113,7 +1112,7 @@ export const generativeAiProjectManagers: CatalogLandingContent = {
   ],
   curriculum: [
     {
-      day: "Day 1",
+      day: "Part 1",
       focus: "Plan, collaborate, risk, and money",
       modules: [
         { title: "1. Introduction to Generative AI for Project Management", topics: ["What generative AI is and is not", "Where it fits a project lifecycle", "Setting expectations with your team"] },
@@ -1125,7 +1124,7 @@ export const generativeAiProjectManagers: CatalogLandingContent = {
       ],
     },
     {
-      day: "Day 2",
+      day: "Part 2",
       focus: "Decisions, tools, quality, Agile, ethics, and adoption",
       modules: [
         { title: "7. Using AI for Decision Making", topics: ["Structuring options and trade-offs", "Testing assumptions", "Documenting the rationale"] },
@@ -1170,12 +1169,12 @@ export const generativeAiProjectManagers: CatalogLandingContent = {
     datesTitle: "Upcoming GenAI for PMs dates",
     certName: "Generative AI for Project Managers™ certification",
     includes:
-      "The course price includes live training, course materials, the Generative AI for Project Managers™ certification issued through Accredible, and 8 PDUs.",
+      "The course price includes live training, course materials, the Generative AI for Project Managers™ certification issued through Accredible, and 4 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is Generative AI for Project Managers™ Certification Training?",
-        a: "A live two-day class (4 hours per day, 8 hours total). Twelve modules across the project lifecycle. You leave certified.",
+        a: "A live one-day class (4 hours). Twelve modules across the project lifecycle. You leave certified.",
       },
       {
         q: "Do I need prior AI experience?",
@@ -1270,7 +1269,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "No-Code AI Agents™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "8 PDUs", after: " for the 8-hour live class" },
+      { highlight: "4 PDUs", after: " for the 4-hour live class" },
     ],
   },
   "ai-workflow-automation": {
@@ -1278,7 +1277,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "AI Workflow Automation™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "8 PDUs", after: " for the 8-hour live class" },
+      { highlight: "4 PDUs", after: " for the 4-hour live class" },
     ],
   },
   "ai-app-builder": {
@@ -1286,7 +1285,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "No-Code AI App Builder™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "8 PDUs", after: " for the 8-hour live class" },
+      { highlight: "4 PDUs", after: " for the 4-hour live class" },
     ],
   },
   "certified-ai-product-manager": {
@@ -1294,7 +1293,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "Certified AI Product Manager™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "8 PDUs", after: " for the 8-hour live class" },
+      { highlight: "4 PDUs", after: " for the 4-hour live class" },
     ],
   },
   "certified-genai-practitioner": {
@@ -1318,7 +1317,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "Generative AI for Project Managers™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "8 PDUs", after: " for the 8-hour live class" },
+      { highlight: "4 PDUs", after: " for the 4-hour live class" },
     ],
   },
 };
