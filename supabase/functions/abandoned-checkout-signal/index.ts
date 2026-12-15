@@ -2,7 +2,8 @@
  * Abandoned Checkout Signal
  *
  * Trigger: enrollment_leads with status='pending', order_id IS NULL, created_at > 1 hour ago
- * Action: Send follow-up email via SendGrid with discount + seats remaining urgency
+ * Action: Send follow-up email via SendGrid.
+ * Combo checkouts get a promo-ending notice and never a discount code.
  *
  * Runs every 30 minutes via pg_cron
  */
@@ -45,7 +46,36 @@ const SUPPRESSED_EMAILS = new Set([
   'cteadt@uihna.com',
 ]);
 
-Deno.serve(async (req) => {
+function isComboSlug(slug: string | undefined): boolean {
+  const value = (slug || '').trim().toLowerCase();
+  return value === 'combo' || value.startsWith('combo-');
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function comboReturnUrl(slug: string): string {
+  const id = slug.toLowerCase().startsWith('combo-') ? slug.slice('combo-'.length) : '';
+  if (!id) return 'https://www.agile36.com/combo-courses';
+  return `https://www.agile36.com/combo-courses/schedule?combo=${encodeURIComponent(id)}`;
+}
+
+function comboPromoEmail(firstName: string | undefined, courseName: string | undefined, slug: string) {
+  const name = firstName?.trim() || 'there';
+  const course = courseName?.trim() || 'your combo course';
+  const url = comboReturnUrl(slug);
+  const subject = 'The combo course promo ends tomorrow';
+  const bodyText = `Hi ${name},\n\nThe combo course promo for ${course} will end tomorrow.\n\nFinish your enrollment here:\n${url}\n\nThank you,\nAgile36`;
+  const bodyHtml = `<p>Hi ${escapeHtml(name)},</p><p>The combo course promo for ${escapeHtml(course)} will end tomorrow.</p><p><a href="${escapeHtml(url)}">Finish your enrollment</a></p><p>Thank you,<br>Agile36</p>`;
+  return { subject, bodyText, bodyHtml };
+}
+
+Deno.serve(async (_req) => {
   try {
     console.log(`[${new Date().toISOString()}] Starting Abandoned Checkout Signal...`);
 
@@ -76,14 +106,20 @@ Deno.serve(async (req) => {
 
     console.log(`Found ${abandonedLeads.length} abandoned checkouts`);
 
+    const leads = [...(abandonedLeads as EnrollmentLead[])].sort((a, b) => {
+      return Number(isComboSlug(b.course_slug)) - Number(isComboSlug(a.course_slug));
+    });
+
     let processed = 0;
     let skipped = 0;
     let errors = 0;
+    const comboEmailsSent = new Set<string>();
 
-    for (const lead of abandonedLeads as EnrollmentLead[]) {
+    for (const lead of leads) {
       try {
         const { email, course_slug, first_name, last_name } = lead;
         const normalizedEmail = email.trim().toLowerCase();
+        const comboLead = isComboSlug(course_slug);
 
         if (SUPPRESSED_EMAILS.has(normalizedEmail)) {
           console.log(`  Skipping ${email} - suppressed`);
@@ -124,86 +160,121 @@ Deno.serve(async (req) => {
           continue;
         }
 
-        const { data: cohorts } = await supabase
-          .from('course_schedules')
-          .select('*')
-          .eq('course_slug', course_slug)
-          .eq('status', 'active')
-          .gt('start_date', new Date().toISOString())
-          .order('start_date', { ascending: true })
-          .limit(1);
-
-        const cohort = cohorts?.[0] as CourseSchedule | undefined;
-
-        let { data: templates } = await supabase
-          .from('email_templates')
-          .select('*')
-          .eq('course_slug', course_slug)
-          .eq('template_type', 'abandoned_cart')
-          .eq('is_active', true)
-          .limit(1);
-
-        if (!templates || templates.length === 0) {
-          const { data: genericTemplates } = await supabase
-            .from('email_templates')
-            .select('*')
-            .eq('template_type', 'abandoned_cart')
-            .eq('is_active', true)
+        if (!comboLead) {
+          const createdAt = new Date(lead.created_at).getTime();
+          const windowStart = new Date(createdAt - 6 * 60 * 60 * 1000).toISOString();
+          const windowEnd = new Date(createdAt + 6 * 60 * 60 * 1000).toISOString();
+          const { data: comboSiblings } = await supabase
+            .from('enrollment_leads')
+            .select('id')
+            .ilike('email', normalizedEmail)
+            .like('course_slug', 'combo-%')
+            .gte('created_at', windowStart)
+            .lte('created_at', windowEnd)
             .limit(1);
-          templates = genericTemplates;
-        }
 
-        if (!templates || templates.length === 0) {
-          console.log(`  No template found for ${course_slug}, skipping`);
-          skipped++;
-          continue;
-        }
-
-        const template = templates[0] as EmailTemplate;
-
-        let formattedDate = 'upcoming';
-        let seatsLeft = 'a few';
-        if (cohort?.start_date) {
-          const startDate = new Date(cohort.start_date);
-          formattedDate = startDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-          const startKey = String(cohort.start_date).slice(0, 10);
-          const now = new Date();
-          const todayKey = now.toISOString().slice(0, 10);
-          const cutoff = new Date(now);
-          cutoff.setUTCDate(cutoff.getUTCDate() + 14);
-          const cutoffKey = cutoff.toISOString().slice(0, 10);
-          if (startKey >= todayKey && startKey <= cutoffKey) {
-            let hash = 0;
-            for (let i = 0; i < startKey.length; i += 1) hash += startKey.charCodeAt(i);
-            seatsLeft = hash % 2 === 0 ? '3' : '4';
+          if ((comboSiblings && comboSiblings.length > 0) || comboEmailsSent.has(normalizedEmail)) {
+            console.log(`  Skipping ${email} - combo checkout, no promo code`);
+            await supabase
+              .from('enrollment_leads')
+              .update({ status: 'abandoned', updated_at: new Date().toISOString() })
+              .eq('id', lead.id);
+            skipped++;
+            continue;
           }
         }
 
-        const replacements: Record<string, string> = {
-          '{first_name}': first_name || 'there',
-          '{last_name}': last_name || '',
-          '{course_name}': lead.course_name || template.course_name || '',
-          '{next_cohort_date}': formattedDate,
-          '{seats_left}': seatsLeft,
-          '{discount_code}': template.discount_code || '100OFF',
-          '{discount_amount}': String(template.discount_amount || 150),
-        };
+        let subject = '';
+        let bodyText = '';
+        let bodyHtml = '';
 
-        let subject = template.subject;
-        let bodyText = template.body_text;
-        let bodyHtml = template.body_html || '';
+        if (comboLead) {
+          if (comboEmailsSent.has(normalizedEmail)) {
+            console.log(`  Skipping ${email} - combo promo notice already sent`);
+            await supabase
+              .from('enrollment_leads')
+              .update({ status: 'abandoned', updated_at: new Date().toISOString() })
+              .eq('id', lead.id);
+            skipped++;
+            continue;
+          }
 
-        for (const [placeholder, value] of Object.entries(replacements)) {
-          subject = subject.replace(new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g'), value);
-          bodyText = bodyText.replace(new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g'), value);
-          bodyHtml = bodyHtml.replace(new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g'), value);
-        }
+          const promoEmail = comboPromoEmail(first_name, lead.course_name, course_slug);
+          subject = promoEmail.subject;
+          bodyText = promoEmail.bodyText;
+          bodyHtml = promoEmail.bodyHtml;
+        } else {
+          const { data: cohorts } = await supabase
+            .from('course_schedules')
+            .select('*')
+            .eq('course_slug', course_slug)
+            .eq('status', 'active')
+            .gt('start_date', new Date().toISOString())
+            .order('start_date', { ascending: true })
+            .limit(1);
 
-        if (seatsLeft === '3' || seatsLeft === '4') {
-          const urgencyText = `\n\nOnly ${seatsLeft} seats remaining for the ${formattedDate} cohort!`;
-          const urgencyHtml = `<p style="color: #d32f2f; font-weight: bold;">Only ${seatsLeft} seats remaining for the ${formattedDate} cohort!</p>`;
-          bodyText += urgencyText;
-          bodyHtml = bodyHtml.replace('</body>', urgencyHtml + '</body>');
+          const cohort = cohorts?.[0] as CourseSchedule | undefined;
+
+          let { data: templates } = await supabase
+            .from('email_templates')
+            .select('*')
+            .eq('course_slug', course_slug)
+            .eq('template_type', 'abandoned_cart')
+            .eq('is_active', true)
+            .limit(1);
+
+          if (!templates || templates.length === 0) {
+            const { data: genericTemplates } = await supabase
+              .from('email_templates')
+              .select('*')
+              .eq('template_type', 'abandoned_cart')
+              .eq('is_active', true)
+              .limit(1);
+            templates = genericTemplates;
+          }
+
+          if (!templates || templates.length === 0) {
+            console.log(`  No template found for ${course_slug}, skipping`);
+            skipped++;
+            continue;
+          }
+
+          const template = templates[0] as EmailTemplate;
+
+          let formattedDate = 'upcoming';
+          let seatsLeft = 'limited';
+          if (cohort?.start_date) {
+            const startDate = new Date(cohort.start_date);
+            formattedDate = startDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            seatsLeft = String(cohort.seats_available || 'limited');
+          }
+
+          const replacements: Record<string, string> = {
+            '{first_name}': first_name || 'there',
+            '{last_name}': last_name || '',
+            '{course_name}': lead.course_name || template.course_name || '',
+            '{next_cohort_date}': formattedDate,
+            '{seats_left}': seatsLeft,
+            '{discount_code}': template.discount_code || '150OFF',
+            '{discount_amount}': String(template.discount_amount || 150),
+          };
+
+          subject = template.subject;
+          bodyText = template.body_text;
+          bodyHtml = template.body_html || '';
+
+          for (const [placeholder, value] of Object.entries(replacements)) {
+            subject = subject.replace(new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g'), value);
+            bodyText = bodyText.replace(new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g'), value);
+            bodyHtml = bodyHtml.replace(new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g'), value);
+          }
+
+          if (cohort && cohort.seats_available <= 10) {
+            const urgencyText = `\n\nOnly ${seatsLeft} seats remaining for the ${formattedDate} cohort!`;
+            const urgencyHtml = `<p style="color: #d32f2f; font-weight: bold;">Only ${seatsLeft} seats remaining for the ${formattedDate} cohort!</p>`;
+            bodyText += urgencyText;
+            bodyHtml = bodyHtml.replace('</body>', urgencyHtml + '</body>');
+          }
         }
 
         const result = await sendEmail(
@@ -216,6 +287,7 @@ Deno.serve(async (req) => {
 
         if (result.success) {
           console.log(`  Sent abandoned cart email to ${email}`);
+          if (comboLead) comboEmailsSent.add(normalizedEmail);
 
           await supabase
             .from('enrollment_leads')
