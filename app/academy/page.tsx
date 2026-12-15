@@ -117,6 +117,19 @@ export default function AiAcademyPage() {
             <p className="mt-1 text-xs text-[#64748b]">Curated workflows for labs — not the full warehouse.</p>
           </Link>
           <Link
+            href="/skills"
+            className="rounded-xl border border-[#111111]/12 bg-white p-4 transition hover:border-[#111111]/25 sm:col-span-2"
+          >
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B8860B]">
+              Free · Copy or download
+            </p>
+            <p className="mt-1 text-sm font-semibold text-[#111111]">AI Skills Library</p>
+            <p className="mt-1 text-xs text-[#64748b]">
+              Thousands of skills for everyday work, from meeting notes to budgets. Search for what you need,
+              then copy it into any AI chat or add it to Claude.
+            </p>
+          </Link>
+          <Link
             href="/academy/scrum-master-skills"
             className="rounded-xl border border-[#111111]/12 bg-white p-4 transition hover:border-[#111111]/25 sm:col-span-2"
           >

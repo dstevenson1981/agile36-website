@@ -31,6 +31,7 @@ const CLASS_EXAM_SKIP = new Set([
   'private',
   'refund-policy',
   'safe-certifications',
+  'skills',
   'test',
   'testimonials',
 ]);

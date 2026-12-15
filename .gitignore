@@ -59,3 +59,7 @@ seo-agent-data/
 
 # Brochure HTML is build output; sources live in content/brochures/lib/
 content/brochures/generated/
+
+# Skills library downloads (307 MB): too big for git, hosted on Vercel Blob. See app/lib/skills-library.ts
+/public/skills/library/files/
+/public/skills/library/packs/
