@@ -1110,8 +1110,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-agent-builder",
     price: PRICE["ai-agent-builder"],
-    duration: { days: "1 day", hours: "4" },
-    credits: "4 PDUs",
+    duration: { days: "1 day", hours: "6" },
+    credits: "6 PDUs",
     accreditation: {
       safe: false,
       credential: "AI Agents and Automation™",
@@ -1136,7 +1136,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     landing: {
       crumb: "No-Code AI Agents",
       lede: "This is not another course about prompting AI. In one live day you build a fleet of business agents, a voice agent, and a working application.",
-      difference: "You will not spend four hours watching demonstrations. You build with GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — and leave with one working system.",
+      difference: "You will not spend the day watching demonstrations. You build with GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — and leave with one working system.",
       outcomes: [],
       curriculumModules: [
         { title: "Part one: Build the Agent Fleet", topics: ["Turn a business process into an agent-powered workflow", "Define agent roles, goals, instructions, tools, and guardrails", "Build agents that perform different parts of the work", "Ground agents in company knowledge using RAG", "Create agent handoffs and human approval points", "Use n8n to connect the workflow", "Test the complete agent fleet from beginning to end"] },
@@ -1151,7 +1151,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     ],
     ai: {
       heading: "One day,<br />all of them hands-on",
-      lede: "The first half is the agent fleet. The second half is the voice agent and the application. You will not spend four hours watching demonstrations.",
+      lede: "The first half is the agent fleet. The second half is the voice agent and the application. You will not spend the day watching demonstrations.",
       activities: [
         { title: "Build the agent fleet", where: "Part 1", body: "Turn a business process into specialized agents with roles, tools, RAG knowledge, handoffs, and human approvals — then connect it in n8n and test end to end." },
         { title: "Build the voice agent", where: "Part 2", body: "Create a voice agent that can hold natural conversations and connect it to company knowledge and the workflows you built in the first half." },
@@ -1174,14 +1174,14 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     ],
     changed: [
       { title: "Not a prompting class", body: "This is not another course about prompting AI. You build a fleet, a voice agent, and an app." },
-      { title: "Four hours, one day", body: "One live day. You build the whole time." },
+      { title: "Six hours, one day", body: "One live day. You build the whole time." },
       { title: "Current stack", body: "GrokBot, RAG, Claude Code, Codex, n8n, and voice AI." },
     ],
     stats: [
-      { value: "1", label: "Day, 4 hours, live and instructor-led" },
-      { value: "4", label: "Hours of live training" },
+      { value: "1", label: "Day, 6 hours, live and instructor-led" },
+      { value: "6", label: "Hours of live training" },
       { value: "1", label: "Complete system: fleet, voice, and app" },
-      { value: "4", label: "PDUs toward renewal" },
+      { value: "6", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Build a fleet of AI agents,<br />a voice agent, and a working app",
@@ -1191,7 +1191,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       ],
     },
     whyNow: {
-      heading: "You will not spend four hours<br />watching demonstrations",
+      heading: "You will not spend the day<br />watching demonstrations",
       body: "Most AI courses stop at prompting. This class is a build: a fleet of agents on company knowledge, a voice agent that can talk, and an application planned and built by Claude Code or Codex — connected into one working system.",
     },
   },
@@ -1206,8 +1206,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-workflow-automation",
     price: PRICE["ai-workflow-automation"],
-    duration: { days: "1 day", hours: "4" },
-    credits: "4 PDUs",
+    duration: { days: "1 day", hours: "6" },
+    credits: "6 PDUs",
     accreditation: {
       safe: false,
       credential: "AI Workflow Automation™",
@@ -1270,14 +1270,14 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     ],
     changed: [
       { title: "Not a feature sampler", body: "You automate one complete business process from beginning to end." },
-      { title: "Four hours, one day", body: "One live day. You build the whole time." },
+      { title: "Six hours, one day", body: "One live day. You build the whole time." },
       { title: "No traditional coding", body: "n8n, Claude, APIs, and webhooks — not a programming class." },
     ],
     stats: [
-      { value: "1", label: "Day, 4 hours, live and instructor-led" },
-      { value: "4", label: "Hours of live training" },
+      { value: "1", label: "Day, 6 hours, live and instructor-led" },
+      { value: "6", label: "Hours of live training" },
       { value: "1", label: "Complete process, automated end to end" },
-      { value: "4", label: "PDUs toward renewal" },
+      { value: "6", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Turn manual processes<br />into working automations",
@@ -1302,8 +1302,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-app-builder",
     price: PRICE["ai-app-builder"],
-    duration: { days: "1 day", hours: "4" },
-    credits: "4 PDUs",
+    duration: { days: "1 day", hours: "6" },
+    credits: "6 PDUs",
     accreditation: {
       safe: false,
       credential: "No-Code AI App Builder™",
@@ -1373,14 +1373,14 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     ],
     changed: [
       { title: "Not a practice app you abandon", body: "You finish with a published application and a client-ready demonstration." },
-      { title: "Four hours, one day", body: "One live day. You build the whole time." },
+      { title: "Six hours, one day", body: "One live day. You build the whole time." },
       { title: "No coding required", body: "AI-powered no-code tools, not a programming class." },
     ],
     stats: [
-      { value: "1", label: "Day, 4 hours, live and instructor-led" },
-      { value: "4", label: "Hours of live training" },
+      { value: "1", label: "Day, 6 hours, live and instructor-led" },
+      { value: "6", label: "Hours of live training" },
       { value: "1", label: "Working app, ready to publish" },
-      { value: "4", label: "PDUs toward renewal" },
+      { value: "6", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Build apps you can sell,<br />or use to grow your own business",
@@ -1405,8 +1405,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/generative-ai-project-managers",
     price: PRICE["generative-ai-project-managers"],
-    duration: { days: "1 day", hours: "4" },
-    credits: "4 PDUs",
+    duration: { days: "1 day", hours: "6" },
+    credits: "6 PDUs",
     accreditation: {
       safe: false,
       credential: "Generative AI for Project Managers\u2122, issued through Accredible",
@@ -1447,7 +1447,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
         { title: "Ethical Considerations in AI Implementation", topics: ["Data handling and confidentiality", "Bias and fairness in project decisions", "Transparency with your team and client"] },
         { title: "Future Trends and AI Evolution in Project Management", topics: ["Where the tooling is heading", "Preparing your practice", "Building an adoption plan"] },
       ],
-      examNote: "No exam. You leave with the Generative AI for Project Managers\u2122 certification, issued through Accredible, 4 PDUs, and a prompt library covering every stage of the project lifecycle.",
+      examNote: "No exam. You leave with the Generative AI for Project Managers\u2122 certification, issued through Accredible, 6 PDUs, and a prompt library covering every stage of the project lifecycle.",
     },
     outcomeGroups: [
       { title: "Plan and forecast", items: ["Draft plans, work breakdowns, and schedules with AI support", "Model costs and explain budget variance", "Surface risks a register missed and draft mitigations", "Structure options and trade-offs for a real decision"] },
@@ -1490,10 +1490,10 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "An adoption plan", body: "The final module turns the course into a plan for your own practice." },
     ],
     stats: [
-      { value: "1", label: "Day, 4 hours, live and instructor-led" },
+      { value: "1", label: "Day, 6 hours, live and instructor-led" },
       { value: "12", label: "Modules across the project lifecycle" },
       { value: "1", label: "Full module on ethics, bias, and confidentiality" },
-      { value: "4", label: "PDUs toward renewal" },
+      { value: "6", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "AI applied to the job<br />a PM actually does",
@@ -1518,8 +1518,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/certified-ai-product-manager",
     price: PRICE["certified-ai-product-manager"],
-    duration: { days: "1 day", hours: "4" },
-    credits: "4 PDUs",
+    duration: { days: "1 day", hours: "6" },
+    credits: "6 PDUs",
     accreditation: {
       safe: false,
       credential: "Certified AI Product Manager\u2122, issued through Accredible",
@@ -1592,10 +1592,10 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "Deploy the same day", body: "The app goes live in the session, and you demo it from a shareable link." },
     ],
     stats: [
-      { value: "1", label: "Day, 4 hours, live and instructor-led" },
+      { value: "1", label: "Day, 6 hours, live and instructor-led" },
       { value: "8", label: "Modules from blank page to deployed app" },
       { value: "1", label: "Working application you leave holding" },
-      { value: "4", label: "PDUs toward renewal" },
+      { value: "6", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "Stop specifying products.<br />Build one",
@@ -1620,9 +1620,9 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/executive-genai-leadership",
     price: PRICE["executive-genai-leadership"],
-    // One day, 4 hours, matching every cohort on the schedule page.
-    duration: { days: "1 day", hours: "4" },
-    credits: "4 PDUs",
+    // One day, 6 hours, matching every cohort on the schedule page.
+    duration: { days: "1 day", hours: "6" },
+    credits: "6 PDUs",
     accreditation: {
       safe: false,
       credential: "Executive GenAI Leadership™, issued through Accredible",
@@ -1699,10 +1699,10 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "Workforce readiness included", body: "Roles, job redesign, and organizational readiness rather than technology alone." },
     ],
     stats: [
-      { value: "1", label: "Day, 4 hours, live and instructor-led" },
+      { value: "1", label: "Day, 6 hours, live and instructor-led" },
       { value: "12", label: "Modules from opportunity through to capstone" },
       { value: "2", label: "Hands-on workshops using your own portfolio" },
-      { value: "4", label: "PDUs toward renewal" },
+      { value: "6", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "From scattered pilots<br />to a funded agenda",
@@ -1727,8 +1727,8 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
     band: BAND,
     path: "/courses/ai-driven-scrum-master",
     price: PRICE["ai-driven-scrum-master"],
-    duration: { days: "1 day", hours: "4" },
-    credits: "4 PDUs",
+    duration: { days: "1 day", hours: "6" },
+    credits: "6 PDUs",
     accreditation: {
       safe: false,
       credential: "AI-Driven Scrum Master\u2122, issued through Accredible",
@@ -1783,7 +1783,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       },
     },
     whatsNew: [
-      { title: "One day, 4 hours", body: "Four live hours — long enough to build the system, short enough to still do your job that week." },
+      { title: "One day, 6 hours", body: "Six live hours — long enough to build the system, short enough to still do your job that week." },
       { title: "Reusable AI skills", body: "The second half turns repeatable Scrum Master work into skills you use again next sprint." },
       { title: "A capstone you keep", body: "Your AI Scrum Master system, built on your own team." },
     ],
@@ -1793,10 +1793,10 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       { title: "Judgment first", body: "Module 1 is what AI should and should not do in the role." },
     ],
     stats: [
-      { value: "1", label: "Day, 4 hours" },
+      { value: "1", label: "Day, 6 hours" },
       { value: "12", label: "Modules across skills and workflows" },
       { value: "1", label: "Capstone system for your own team" },
-      { value: "4", label: "PDUs toward renewal" },
+      { value: "6", label: "PDUs toward renewal" },
     ],
     overview: {
       heading: "The Scrum Master job,<br />rebuilt with AI",

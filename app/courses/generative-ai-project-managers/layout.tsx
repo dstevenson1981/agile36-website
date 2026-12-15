@@ -74,7 +74,7 @@ export default async function GenerativeAIProjectManagersLayout({
       ],
       breadcrumbLeafName: "Generative AI for Project Managers",
       coursesCrumbLabel: "Generative AI Courses",
-      defaultPrice: 400,
+      defaultPrice: 399,
       defaultCurrency: "USD",
       timeRequired: "P2D",
       courseCode: "GAI-PM",

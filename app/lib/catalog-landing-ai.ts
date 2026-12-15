@@ -5,8 +5,7 @@ import {
 } from "@/app/lib/catalog-landing";
 import { COURSE_BROCHURE_HREF } from "@/app/lib/course-brochures";
 
-const DURATION_1_FOUR = "1-Day Live Online · 4 Hours";
-const DURATION_HALF = "Half-Day Live Online · 4 Hours";
+const DURATION_1_SIX = "1-Day Live Online · 6 Hours";
 
 function aiFaqs(args: {
   shortName: string;
@@ -111,11 +110,11 @@ export const aiAgentBuilder: CatalogLandingContent = {
   badgeSrc: "/Logo_Agents.png",
   badgeAlt: "No-Code AI Agents™ certification",
   cardTitle: "No-Code AI Agents™ Certification",
-  durationLabel: DURATION_1_FOUR,
+  durationLabel: DURATION_1_SIX,
   includesLine:
-    "Includes No-Code AI Agents™ certification (Accredible), live training, and 4 PDUs.",
+    "Includes No-Code AI Agents™ certification (Accredible), live training, and 6 PDUs.",
   highlights: [
-    "4 hours live — one day",
+    "6 hours live — one day",
     "Build the agent fleet, voice agent, and working app in class",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -268,18 +267,18 @@ export const aiAgentBuilder: CatalogLandingContent = {
     datesTitle: "Upcoming AI Agents dates",
     certName: "No-Code AI Agents™ certification",
     includes:
-      "The course price includes live training, course materials, the No-Code AI Agents™ certification issued through Accredible, and 4 PDUs.",
+      "The course price includes live training, course materials, the No-Code AI Agents™ certification issued through Accredible, and 6 PDUs.",
     exam: [
       ...NO_EXAM,
       {
         q: "What do I leave with?",
-        a: "An agent fleet on company knowledge, a voice agent, a working application, the n8n workflow that connects them, 4 PDUs, and the certification.",
+        a: "An agent fleet on company knowledge, a voice agent, a working application, the n8n workflow that connects them, 6 PDUs, and the certification.",
       },
     ],
     generic: [
       {
         q: "What is the No-Code AI Agents™ Certification Training?",
-        a: "A live one-day class (4 hours). You build the agent fleet and automate the connections. Then you add a voice agent and have an agent build a working app. You leave certified.",
+        a: "A live one-day class (6 hours). You build the agent fleet and automate the connections. Then you add a voice agent and have an agent build a working app. You leave certified.",
       },
       {
         q: "Do I need to know how to code?",
@@ -287,7 +286,7 @@ export const aiAgentBuilder: CatalogLandingContent = {
       },
       {
         q: "How long is the course?",
-        a: "One day, 4 hours.",
+        a: "One day, 6 hours.",
       },
     ],
   }),
@@ -304,11 +303,11 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
   badgeSrc: "/Logo_AI_Workflow_Automation.png",
   badgeAlt: "AI Workflow Automation™ certification",
   cardTitle: "AI Workflow Automation™ Certification",
-  durationLabel: DURATION_1_FOUR,
+  durationLabel: DURATION_1_SIX,
   includesLine:
-    "Includes AI Workflow Automation™ certification (Accredible), live training, and 4 PDUs.",
+    "Includes AI Workflow Automation™ certification (Accredible), live training, and 6 PDUs.",
   highlights: [
-    "4 hours live — one day",
+    "6 hours live — one day",
     "Automate one complete process from trigger to outcome",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -437,7 +436,7 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
       name: "Marcus Ellison",
       role: "PMO",
       review:
-        "Four hours a day was enough to finish one real workflow. I did not need another tool tour.",
+        "Six hours was enough to finish one real workflow. I did not need another tool tour.",
     },
   ],
   faqs: aiFaqs({
@@ -445,12 +444,12 @@ export const aiWorkflowAutomation: CatalogLandingContent = {
     datesTitle: "Upcoming Workflow Automation dates",
     certName: "AI Workflow Automation™ certification",
     includes:
-      "The course price includes live training, course materials, the AI Workflow Automation™ certification issued through Accredible, and 4 PDUs.",
+      "The course price includes live training, course materials, the AI Workflow Automation™ certification issued through Accredible, and 6 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is AI Workflow Automation™ Certification Training?",
-        a: "A live one-day class (4 hours). You map a manual process, build it in n8n, add Claude, connect APIs and webhooks, and run it from trigger to outcome.",
+        a: "A live one-day class (6 hours). You map a manual process, build it in n8n, add Claude, connect APIs and webhooks, and run it from trigger to outcome.",
       },
       {
         q: "Do I need programming experience?",
@@ -471,11 +470,11 @@ export const aiAppBuilder: CatalogLandingContent = {
   badgeSrc: "/Logo_AI_App_Builder.png",
   badgeAlt: "No-Code AI App Builder™ certification",
   cardTitle: "No-Code AI App Builder™ Certification",
-  durationLabel: DURATION_1_FOUR,
+  durationLabel: DURATION_1_SIX,
   includesLine:
-    "Includes No-Code AI App Builder™ certification (Accredible), live training, and 4 PDUs.",
+    "Includes No-Code AI App Builder™ certification (Accredible), live training, and 6 PDUs.",
   highlights: [
-    "4 hours live — one day",
+    "6 hours live — one day",
     "Publish a working app and a client-ready offer",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -596,12 +595,12 @@ export const aiAppBuilder: CatalogLandingContent = {
     datesTitle: "Upcoming App Builder dates",
     certName: "No-Code AI App Builder™ certification",
     includes:
-      "The course price includes live training, course materials, the No-Code AI App Builder™ certification issued through Accredible, and 4 PDUs.",
+      "The course price includes live training, course materials, the No-Code AI App Builder™ certification issued through Accredible, and 6 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is No-Code AI App Builder™ Certification Training?",
-        a: "A live one-day class (4 hours). You turn a business problem into a published application and a service offer, without writing code.",
+        a: "A live one-day class (6 hours). You turn a business problem into a published application and a service offer, without writing code.",
       },
       {
         q: "Do I need to know how to code?",
@@ -616,17 +615,17 @@ export const certifiedAiProductManager: CatalogLandingContent = {
   crumb: "AI Product Manager",
   title: "Certified AI Product Manager™ Certification Training",
   lede:
-    "One day, 4 hours. You take one idea from a blank page to a deployed application — then make the product calls you only face once it is running.",
+    "One day, 6 hours. You take one idea from a blank page to a deployed application — then make the product calls you only face once it is running.",
   summary:
     "Eight modules. You scope an idea that can finish, stand up the first version, add data and auth, put AI where it actually helps, deploy it live, and demo it from a link. The last modules are the ones product people remember: cutting scope against a running build, and changing how you brief engineering.",
   badgeSrc: "/Logo_AI_Product_Manager.png",
   badgeAlt: "Certified AI Product Manager™ certification",
   cardTitle: "Certified AI Product Manager™",
-  durationLabel: DURATION_1_FOUR,
+  durationLabel: DURATION_1_SIX,
   includesLine:
-    "Includes Certified AI Product Manager™ certification (Accredible), live training, and 4 PDUs.",
+    "Includes Certified AI Product Manager™ certification (Accredible), live training, and 6 PDUs.",
   highlights: [
-    "4 hours live — one day",
+    "6 hours live — one day",
     "Ship a working app and demo it from a live link",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -747,12 +746,12 @@ export const certifiedAiProductManager: CatalogLandingContent = {
     datesTitle: "Upcoming AI Product Manager dates",
     certName: "Certified AI Product Manager™ certification",
     includes:
-      "The course price includes live training, course materials, the Certified AI Product Manager™ certification issued through Accredible, and 4 PDUs.",
+      "The course price includes live training, course materials, the Certified AI Product Manager™ certification issued through Accredible, and 6 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is Certified AI Product Manager™ Certification Training?",
-        a: "A live one-day class (4 hours). You take one idea to a deployed application and leave certified.",
+        a: "A live one-day class (6 hours). You take one idea to a deployed application and leave certified.",
       },
       {
         q: "Do I need an engineering background?",
@@ -767,17 +766,17 @@ export const certifiedGenaiPractitioner: CatalogLandingContent = {
   crumb: "GenAI Practitioner",
   title: "Certified GenAI Practitioner™ Certification Training",
   lede:
-    "A half day. Core GenAI, prompting, responsible use, and practical applications — enough judgment to use the tools at work.",
+    "One day, 6 hours. Core GenAI, prompting, responsible use, and practical applications — enough judgment to use the tools at work.",
   summary:
     "Four modules: how generative AI works, prompt engineering you can reuse, ethics and responsible implementation, then practical applications in content, analysis, service, and process work. Built for people who need a foundation, not a full build class.",
   badgeSrc: "/Logo_GenAI_Practitioner.png",
   badgeAlt: "Certified GenAI Practitioner™ certification",
   cardTitle: "Certified GenAI Practitioner™",
-  durationLabel: DURATION_HALF,
+  durationLabel: DURATION_1_SIX,
   includesLine:
-    "Includes Certified GenAI Practitioner™ certification (Accredible), live training, and 4 PDUs.",
+    "Includes Certified GenAI Practitioner™ certification (Accredible), live training, and 6 PDUs.",
   highlights: [
-    "4 hours live — one half day",
+    "6 hours live — one day",
     "Fundamentals, prompting, ethics, and applications",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -822,7 +821,7 @@ export const certifiedGenaiPractitioner: CatalogLandingContent = {
   ],
   curriculum: [
     {
-      day: "Half day",
+      day: "One day",
       focus: "Foundation you can use at work",
       modules: [
         {
@@ -874,7 +873,7 @@ export const certifiedGenaiPractitioner: CatalogLandingContent = {
       name: "Laura Chen",
       role: "Program Coordinator",
       review:
-        "Four hours and I finally had language for what these tools do — and a rule for what never goes into them.",
+        "Six hours and I finally had language for what these tools do — and a rule for what never goes into them.",
     },
     {
       name: "Michael Torres",
@@ -894,12 +893,12 @@ export const certifiedGenaiPractitioner: CatalogLandingContent = {
     datesTitle: "Upcoming GenAI Practitioner dates",
     certName: "Certified GenAI Practitioner™ certification",
     includes:
-      "The course price includes live training, course materials, the Certified GenAI Practitioner™ certification issued through Accredible, and 4 PDUs.",
+      "The course price includes live training, course materials, the Certified GenAI Practitioner™ certification issued through Accredible, and 6 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is Certified GenAI Practitioner™ Certification Training?",
-        a: "A live half-day class (4 hours). Fundamentals, prompting, responsible use, and practical applications. You leave certified.",
+        a: "A live one-day class (6 hours). Fundamentals, prompting, responsible use, and practical applications. You leave certified.",
       },
       {
         q: "Who should take this course?",
@@ -914,17 +913,17 @@ export const executiveGenaiLeadership: CatalogLandingContent = {
   crumb: "Executive GenAI",
   title: "Executive GenAI Leadership™ Certification Training",
   lede:
-    "One day, 4 hours. From scattered pilots to a funded agenda — opportunity, governance, operating model, workforce, risk, and value.",
+    "One day, 6 hours. From scattered pilots to a funded agenda — opportunity, governance, operating model, workforce, risk, and value.",
   summary:
     "A one-day executive programme. You score use cases, model ROI, choose an operating model, and finish with a capstone: an AI strategy for your own organization. Taught in business language, not engineering language.",
   badgeSrc: "/Logo_Executive_GenAI_Leadership.png",
   badgeAlt: "Executive GenAI Leadership™ certification",
   cardTitle: "Executive GenAI Leadership™",
-  durationLabel: DURATION_1_FOUR,
+  durationLabel: DURATION_1_SIX,
   includesLine:
-    "Includes Executive GenAI Leadership™ certification (Accredible), live training, and 4 PDUs.",
+    "Includes Executive GenAI Leadership™ certification (Accredible), live training, and 6 PDUs.",
   highlights: [
-    "4 hours live — one day",
+    "6 hours live — one day",
     "Capstone: an AI strategy for your organization",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -1026,7 +1025,7 @@ export const executiveGenaiLeadership: CatalogLandingContent = {
     datesTitle: "Upcoming Executive GenAI dates",
     certName: "Executive GenAI Leadership™ certification",
     includes:
-      "The course price includes live training, course materials, the Executive GenAI Leadership™ certification issued through Accredible, and 4 PDUs.",
+      "The course price includes live training, course materials, the Executive GenAI Leadership™ certification issued through Accredible, and 6 PDUs.",
     exam: [
       {
         q: "Is there an exam?",
@@ -1040,7 +1039,7 @@ export const executiveGenaiLeadership: CatalogLandingContent = {
     generic: [
       {
         q: "What is Executive GenAI Leadership™ Certification Training?",
-        a: "A live one-day class (4 hours). Opportunity, governance, operating model, workforce, risk, and a capstone strategy for your organization.",
+        a: "A live one-day class (6 hours). Opportunity, governance, operating model, workforce, risk, and a capstone strategy for your organization.",
       },
       {
         q: "Do I need a technical background?",
@@ -1055,17 +1054,17 @@ export const generativeAiProjectManagers: CatalogLandingContent = {
   crumb: "GenAI for PMs",
   title: "Generative AI for Project Managers™ Certification Training",
   lede:
-    "One day, 4 hours. Twelve modules taking generative AI through the project lifecycle you already run.",
+    "One day, 6 hours. Twelve modules taking generative AI through the project lifecycle you already run.",
   summary:
     "Planning, collaboration, risk, budget, stakeholders, quality, Agile practices, and a full module on ethics. Every module lands on an artefact a PM already owns: a schedule, a register, a forecast, a status update. You leave with a prompt library and an adoption plan.",
   badgeSrc: "/Logo_GenAI_Project_Managers.png",
   badgeAlt: "Generative AI for Project Managers™ certification",
   cardTitle: "Generative AI for Project Managers™",
-  durationLabel: DURATION_1_FOUR,
+  durationLabel: DURATION_1_SIX,
   includesLine:
-    "Includes Generative AI for Project Managers™ certification (Accredible), live training, and 4 PDUs.",
+    "Includes Generative AI for Project Managers™ certification (Accredible), live training, and 6 PDUs.",
   highlights: [
-    "4 hours live — one day",
+    "6 hours live — one day",
     "Twelve modules across the project lifecycle",
     "Leave certified — issued through Accredible, no exam",
   ],
@@ -1169,12 +1168,12 @@ export const generativeAiProjectManagers: CatalogLandingContent = {
     datesTitle: "Upcoming GenAI for PMs dates",
     certName: "Generative AI for Project Managers™ certification",
     includes:
-      "The course price includes live training, course materials, the Generative AI for Project Managers™ certification issued through Accredible, and 4 PDUs.",
+      "The course price includes live training, course materials, the Generative AI for Project Managers™ certification issued through Accredible, and 6 PDUs.",
     exam: NO_EXAM,
     generic: [
       {
         q: "What is Generative AI for Project Managers™ Certification Training?",
-        a: "A live one-day class (4 hours). Twelve modules across the project lifecycle. You leave certified.",
+        a: "A live one-day class (6 hours). Twelve modules across the project lifecycle. You leave certified.",
       },
       {
         q: "Do I need prior AI experience?",
@@ -1269,7 +1268,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "No-Code AI Agents™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "4 PDUs", after: " for the 4-hour live class" },
+      { highlight: "6 PDUs", after: " for the 6-hour live class" },
     ],
   },
   "ai-workflow-automation": {
@@ -1277,7 +1276,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "AI Workflow Automation™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "4 PDUs", after: " for the 4-hour live class" },
+      { highlight: "6 PDUs", after: " for the 6-hour live class" },
     ],
   },
   "ai-app-builder": {
@@ -1285,7 +1284,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "No-Code AI App Builder™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "4 PDUs", after: " for the 4-hour live class" },
+      { highlight: "6 PDUs", after: " for the 6-hour live class" },
     ],
   },
   "certified-ai-product-manager": {
@@ -1293,7 +1292,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "Certified AI Product Manager™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "4 PDUs", after: " for the 4-hour live class" },
+      { highlight: "6 PDUs", after: " for the 6-hour live class" },
     ],
   },
   "certified-genai-practitioner": {
@@ -1301,7 +1300,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "Certified GenAI Practitioner™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "4 PDUs", after: " for the 4-hour live class" },
+      { highlight: "6 PDUs", after: " for the 6-hour live class" },
     ],
   },
   "executive-genai-leadership": {
@@ -1309,7 +1308,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "Executive GenAI Leadership™ certification", after: " issued through Accredible" },
       { highlight: "Capstone, no timed exam", after: ". A strategy for your organization" },
-      { highlight: "4 PDUs", after: " for the 4-hour live class" },
+      { highlight: "6 PDUs", after: " for the 6-hour live class" },
     ],
   },
   "generative-ai-project-managers": {
@@ -1317,7 +1316,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     format: [
       { highlight: "Generative AI for Project Managers™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
-      { highlight: "4 PDUs", after: " for the 4-hour live class" },
+      { highlight: "6 PDUs", after: " for the 6-hour live class" },
     ],
   },
 };

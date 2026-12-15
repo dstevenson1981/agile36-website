@@ -2824,18 +2824,18 @@ const aiDrivenScrumMaster: CatalogLandingContent = {
   crumb: "AI Scrum Master",
   title: "AI-Driven Scrum Master™ Certification Training",
   lede:
-    "One day, 4 hours. You leave with the AI-Driven Scrum Master™ certification and a working system for the job you already do.\n\nThe first half is the Scrum Master week with AI in the loop: judgment, prompting, sprint intelligence, every event, backlog quality, and coaching. The second half is where you stop doing it by hand — reusable skills, automated workflows, and a capstone you take back to your team.",
+    "One day, 6 hours. You leave with the AI-Driven Scrum Master™ certification and a working system for the job you already do.\n\nThe first half is the Scrum Master week with AI in the loop: judgment, prompting, sprint intelligence, every event, backlog quality, and coaching. The second half is where you stop doing it by hand — reusable skills, automated workflows, and a capstone you take back to your team.",
   summary:
     "This class rebuilds the Scrum Master week with AI. The first half is skills: judgment, prompting, sprint intelligence, every event, backlog quality, and coaching. You learn what AI should never touch — coaching conversations, conflict, and team dynamics — and what it should take off your plate: sprint data, event prep, story quality, and follow-up.\n\nThen you turn that into reusable AI skills and automated workflows: sprint health, facilitation packs, retrospectives, summaries, blocker tracking, and stakeholder updates. The capstone is your system, pointed at your board. You leave certified — AI-Driven Scrum Master™, issued through Accredible. There is no exam.",
   whyOtherLabel: "Other AI Scrum classes",
   badgeSrc: "/Logo_AI_Driven_Scrum_Master.png",
   badgeAlt: "AI-Driven Scrum Master™ certification",
   cardTitle: "AI-Driven Scrum Master™ Certification",
-  durationLabel: "1-Day Live Online · 4 Hours",
+  durationLabel: "1-Day Live Online · 6 Hours",
   includesLine:
-    "Includes AI-Driven Scrum Master™ certification (Accredible), live training, reusable AI skills, and 4 PDUs.",
+    "Includes AI-Driven Scrum Master™ certification (Accredible), live training, reusable AI skills, and 6 PDUs.",
   highlights: [
-    "4 hours live — one day",
+    "6 hours live — one day",
     "Build reusable AI skills and automated Scrum workflows in class",
     "Leave certified — AI-Driven Scrum Master™, issued through Accredible",
   ],
@@ -2891,8 +2891,8 @@ const aiDrivenScrumMaster: CatalogLandingContent = {
     },
     {
       n: "06",
-      check: "Four focused hours",
-      usLead: "9:00 AM–1:00 PM Eastern. One day, four hours.",
+      check: "Six focused hours",
+      usLead: "9:00 AM–3:00 PM Eastern. One day, six hours.",
       usRest: "Long enough to build the system. Short enough to still do your job that week.",
       other: "Full 9–5 days leave no room to practice on your own board.",
     },
@@ -3080,7 +3080,7 @@ const aiDrivenScrumMaster: CatalogLandingContent = {
       item.q === "Are there any hidden fees?"
         ? {
             ...item,
-            a: "No. The course price includes live training, course materials, the AI-Driven Scrum Master™ certification issued through Accredible, and 4 PDUs. There is no exam fee and there are no hidden fees.",
+            a: "No. The course price includes live training, course materials, the AI-Driven Scrum Master™ certification issued through Accredible, and 6 PDUs. There is no exam fee and there are no hidden fees.",
           }
         : item
     ),
@@ -3105,7 +3105,7 @@ const aiDrivenScrumMaster: CatalogLandingContent = {
     generic: [
       {
         q: "What is the AI-Driven Scrum Master™ Certification Training?",
-        a: "A live one-day class (4 hours). The first half is AI skills for Scrum Masters. The second half is reusable AI skills, automated Scrum workflows, and a capstone: build your AI Scrum Master system. You leave certified.",
+        a: "A live one-day class (6 hours). The first half is AI skills for Scrum Masters. The second half is reusable AI skills, automated Scrum workflows, and a capstone: build your AI Scrum Master system. You leave certified.",
       },
       {
         q: "Who should take this course?",
@@ -3117,11 +3117,11 @@ const aiDrivenScrumMaster: CatalogLandingContent = {
       },
       {
         q: "How long is the course?",
-        a: "One day, 4 hours.",
+        a: "One day, 6 hours.",
       },
       {
         q: "What do I leave with?",
-        a: "Reusable AI skills (including sprint health and facilitation/retro skills), automated workflows for summaries, blockers, follow-up, and stakeholder updates, a capstone system pointed at your team, 4 PDUs, and the AI-Driven Scrum Master™ certification.",
+        a: "Reusable AI skills (including sprint health and facilitation/retro skills), automated workflows for summaries, blockers, follow-up, and stakeholder updates, a capstone system pointed at your team, 6 PDUs, and the AI-Driven Scrum Master™ certification.",
       },
       {
         q: "Is this course available online?",
@@ -3432,8 +3432,8 @@ const EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["examDetail
         after: " you can add to LinkedIn",
       },
       {
-        highlight: "4 PDUs",
-        after: " for the 4-hour live class",
+        highlight: "6 PDUs",
+        after: " for the 6-hour live class",
       },
     ],
   },

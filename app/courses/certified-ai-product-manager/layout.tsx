@@ -71,7 +71,7 @@ export default async function CertifiedAIProductManagerLayout({
       ],
       breadcrumbLeafName: "Certified AI Product Manager",
       coursesCrumbLabel: "AI Product Courses",
-      defaultPrice: 400,
+      defaultPrice: 399,
       defaultCurrency: "USD",
       timeRequired: "P2D",
       courseCode: "AI-PM",

@@ -13,7 +13,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: courseTitle("ai-agent-builder"),
   description:
-    "Build a fleet of AI agents, a voice agent, and a working app in one live day. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 4 hours. Rated 4.9/5 from Agile36 learners.",
+    "Build a fleet of AI agents, a voice agent, and a working app in one live day. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 6 hours. Rated 4.9/5 from Agile36 learners.",
   keywords: [
     "No-code AI agents",
     "AI automation",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     images: [...DEFAULT_OG_IMAGES],
     title: courseOgTitle("ai-agent-builder"),
     description:
-      "Build a fleet of AI agents, a voice agent, and a working app in one live day. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 4 hours.",
+      "Build a fleet of AI agents, a voice agent, and a working app in one live day. Combine GrokBot, RAG, Claude Code, Codex, n8n, and voice AI — 6 hours.",
     type: "website",
     url: "https://www.agile36.com/courses/ai-agent-builder",
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: courseLong("ai-agent-builder"),
     description:
-      "Build a fleet of AI agents, a voice agent, and a working app. GrokBot, RAG, Claude Code, Codex, n8n, and voice AI. 4 hours in one day.",
+      "Build a fleet of AI agents, a voice agent, and a working app. GrokBot, RAG, Claude Code, Codex, n8n, and voice AI. 6 hours in one day.",
   },
   alternates: {
     canonical: "https://www.agile36.com/courses/ai-agent-builder",
@@ -74,7 +74,7 @@ export default async function AIAgentBuilderLayout({
       ],
       breadcrumbLeafName: "No-Code AI Agents & Automation",
       coursesCrumbLabel: "AI Courses",
-      defaultPrice: 400,
+      defaultPrice: 399,
       defaultCurrency: "USD",
       timeRequired: "PT8H",
       courseCode: "AI-Agents",

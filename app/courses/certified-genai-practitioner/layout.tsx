@@ -72,7 +72,7 @@ export default async function CertifiedGenAIPractitionerLayout({
       ],
       breadcrumbLeafName: "Certified GenAI Practitioner",
       coursesCrumbLabel: "Generative AI Courses",
-      defaultPrice: 400,
+      defaultPrice: 399,
       defaultCurrency: "USD",
       timeRequired: "PT4H",
       courseCode: "GenAI-P",
