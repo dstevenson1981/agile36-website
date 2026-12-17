@@ -677,7 +677,7 @@ export default function PopmStorefront({
   ];
   const bookingCard = rtePublicClosed ? (
     <div className="rounded-2xl border border-[#EAEAEA] bg-white p-5 text-[#111111]">
-      <p className="text-sm font-semibold">Private class</p>
+      <p className="text-sm font-semibold">Private cohort</p>
       <p className="mt-3 text-sm leading-6 text-[#6B6B6B]">
         RTE cohorts are arranged privately. Contact us to discuss dates, pricing, and registration.
       </p>
@@ -1264,7 +1264,7 @@ export default function PopmStorefront({
         <div className="mx-auto max-w-6xl">
           {rtePublicClosed ? (
             <div className="rounded-2xl border border-[#EAEAEA] bg-white px-6 py-12 text-center">
-              <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#111111]">Private class</h2>
+              <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#111111]">Private cohort</h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#6B6B6B]">
                 RTE cohorts are arranged privately. Contact us to discuss dates, pricing, and registration.
               </p>
@@ -1435,7 +1435,7 @@ export default function PopmStorefront({
       <section className="px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 rounded-2xl bg-[#111111] px-6 py-8 text-white sm:flex-row sm:items-center">
           <div>
-            <p className="text-lg font-semibold">{rtePublicClosed ? "Want a private RTE class?" : "Ready to pick a date?"}</p>
+            <p className="text-lg font-semibold">{rtePublicClosed ? "Private cohort" : "Ready to pick a date?"}</p>
             <p className="mt-1 text-sm text-white/70">{rtePublicClosed ? "Contact us and we will set up dates, pricing, and registration." : content.attemptsLine || "Live class. Official courseware. Exam attempts are in the price."}</p>
           </div>
           {rtePublicClosed ? (
@@ -1460,7 +1460,7 @@ export default function PopmStorefront({
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-[#111111]">
-              {rtePublicClosed ? "Private class" : picked ? formatDateRange(picked.start_date, picked.end_date, picked.timezone) : "Pick a class date"}
+              {rtePublicClosed ? "Private cohort" : picked ? formatDateRange(picked.start_date, picked.end_date, picked.timezone) : "Pick a class date"}
             </p>
             <p className="text-sm text-[#111111]">
               ${codeOn && codePrice != null ? money(countPrice ?? codePrice) : price ? money(price) : "—"}

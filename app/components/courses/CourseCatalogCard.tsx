@@ -38,7 +38,9 @@ export default function CourseCatalogCard({
     Boolean(course.privateClass) &&
     !(getCatalogCourseSlug(course) === "release-train-engineer" && isRtePublicEnrollmentOpen());
   const liveLabel = listedPrivate
-    ? "Private class"
+    ? getCatalogCourseSlug(course) === "release-train-engineer"
+      ? "Private cohort"
+      : "Private class"
     : nextStartDate
       ? `Starts ${formatCatalogLiveDate(nextStartDate)}`
       : "Live remote class — view schedule";
