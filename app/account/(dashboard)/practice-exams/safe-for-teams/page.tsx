@@ -53,8 +53,8 @@ export default async function SafeForTeamsPracticeTestPage() {
         SAFe for Teams (SP) Practice Test
       </h1>
       <p className="text-slate-600 mb-8">
-        {n} questions to help you prepare for the SAFe for Teams (SP) certification exam. Answer all
-        questions, then submit to see your score and review.
+        {n} questions from the AI-Empowered SAFe Practitioner study guide. Answer all questions,
+        then submit to see your score and review.
       </p>
       <SafeForTeamsPracticeTest />
     </div>

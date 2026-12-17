@@ -87,7 +87,7 @@ export const CLASS_EXAM_CATALOG: Record<string, ClassExamDefinition> = {
   },
   "safe-for-teams": {
     title: "SAFe for Teams Pro Practice Test | Agile36",
-    heading: "SAFe for Teams (SP) Practice Test",
+    heading: "AI-Empowered SAFe Practitioner Practice Test",
     questionCount: SAFE_FOR_TEAMS_QUESTIONS.length,
     description:
       "questions to help you prepare for the SAFe for Teams certification exam. Answer all questions, then submit to see your score and review.",
