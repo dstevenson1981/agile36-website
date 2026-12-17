@@ -1,16 +1,16 @@
 /**
- * RTE public registration is open right now.
- * RTE_SCHEDULE_LINK_ENABLED false restores the weekday window:
+ * Public RTE dates follow the weekday window:
  * Eastern time, weekdays 8:30 PM until 10:00 AM the next morning,
  * Saturday and Sunday open all day.
  *
+ * Set RTE_SCHEDULE_LINK_ENABLED true only to leave dates bookable all day.
  * /private/rte stays open either way.
  */
 /**
  * Direct schedule link: /courses/release-train-engineer/schedule
  * true = dates and checkout stay available outside the public hours.
  */
-export const RTE_SCHEDULE_LINK_ENABLED = true;
+export const RTE_SCHEDULE_LINK_ENABLED = false;
 
 /** Set on /private/rte so checkout still works while the public page is closed. */
 export const RTE_PRIVATE_COOKIE = "rte_desk";
