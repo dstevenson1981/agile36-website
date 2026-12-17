@@ -13,6 +13,7 @@ import { CourseMotionStyles, OutcomeChart, SkillGrid, UniversalSkillGrid } from 
 import { examDetailLines, openingDefinition, policyLines } from "@/app/lib/course-aeo";
 import { COURSE_HERO_SCHEDULE_LIST_USD } from "@/app/lib/course-hero-schedule-pricing";
 import { BANNER_DISCOUNT_AMOUNT, isSitePromoActive, PROMO_UNLOCK_EVENT, PROMO_UNLOCK_KEY } from "@/app/lib/site-promo";
+import { isRtePublicEnrollmentOpen } from "@/app/lib/rte-public-weekend";
 import { getFeaturedScheduleInstructorProfiles } from "@/app/lib/schedule-instructors";
 import { testimonialsForSlug } from "@/app/lib/site-testimonials";
 import {
@@ -551,6 +552,7 @@ export default function PopmStorefront({
   const isLeadingSafe = content.slug === "leading-safe";
   const isScrumMaster = content.slug === "scrum-master";
   const isRte = content.slug === "release-train-engineer";
+  const rtePublicClosed = isRte && !isRtePublicEnrollmentOpen();
   const isLpm = content.slug === "lean-portfolio-management";
   const isSafeForTeams = content.slug === "safe-for-teams";
   const hasDualCert = isPopm || isLeadingSafe || isScrumMaster || isRte || isLpm || isSafeForTeams;
@@ -673,7 +675,30 @@ export default function PopmStorefront({
         : `${content.durationLabel}. Live and instructor-led, with the same official curriculum as a classroom class. Private teams can book an in-person or virtual cohort.`,
     },
   ];
-  const bookingCard = (
+  const bookingCard = rtePublicClosed ? (
+    <div className="rounded-2xl border border-[#EAEAEA] bg-white p-5 text-[#111111]">
+      <p className="text-sm font-semibold">Private class</p>
+      <p className="mt-3 text-sm leading-6 text-[#6B6B6B]">
+        RTE cohorts are arranged privately. Contact us to discuss dates, pricing, and registration.
+      </p>
+      <div className="mt-5">
+        <div className="flex items-baseline gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">USD</p>
+          <p className="text-[2rem] font-semibold leading-none tracking-[-0.03em] text-[#111111]">
+            {price ? money(price) : "—"}
+          </p>
+          {original ? <p className="text-sm text-[#6B6B6B] line-through">{money(original)}</p> : null}
+        </div>
+      </div>
+      <p className="mt-2 text-[13px] leading-5 text-[#6B6B6B]">{content.includesLine}</p>
+      <Link
+        href="/contact?course=release-train-engineer"
+        className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-[#111111] text-sm font-bold text-white hover:bg-[#000000]"
+      >
+        Contact us
+      </Link>
+    </div>
+  ) : (
     <div className="rounded-2xl border border-[#EAEAEA] bg-white p-5 text-[#111111]">
       <p className="text-sm font-semibold">Pick your class date</p>
       {cohorts.length ? (
@@ -1237,17 +1262,34 @@ export default function PopmStorefront({
 
       <section id="dates" className="scroll-mt-48 px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <SectionTitle eyebrow="Schedules" title="Choose a live online cohort." copy="Every listed Agile36 class is guaranteed to run. Tuition includes the live training, official courseware, and the exam attempts listed above." />
-          <div className="mt-8">
-            <CourseScheduleEmbed
-              courseSlug={content.slug}
-              courseName={content.scheduleCourseName}
-              brochureHref={content.brochureHref}
-              showSafeBadges
-              premium
-              initialSchedules={initialSchedules}
-            />
-          </div>
+          {rtePublicClosed ? (
+            <div className="rounded-2xl border border-[#EAEAEA] bg-white px-6 py-12 text-center">
+              <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#111111]">Private class</h2>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#6B6B6B]">
+                RTE cohorts are arranged privately. Contact us to discuss dates, pricing, and registration.
+              </p>
+              <Link
+                href="/contact?course=release-train-engineer"
+                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#111111] px-5 text-sm font-bold text-white hover:bg-[#000000]"
+              >
+                Contact us
+              </Link>
+            </div>
+          ) : (
+            <>
+              <SectionTitle eyebrow="Schedules" title="Choose a live online cohort." copy="Every listed Agile36 class is guaranteed to run. Tuition includes the live training, official courseware, and the exam attempts listed above." />
+              <div className="mt-8">
+                <CourseScheduleEmbed
+                  courseSlug={content.slug}
+                  courseName={content.scheduleCourseName}
+                  brochureHref={content.brochureHref}
+                  showSafeBadges
+                  premium
+                  initialSchedules={initialSchedules}
+                />
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -1393,12 +1435,18 @@ export default function PopmStorefront({
       <section className="px-4 pb-16 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 rounded-2xl bg-[#111111] px-6 py-8 text-white sm:flex-row sm:items-center">
           <div>
-            <p className="text-lg font-semibold">Ready to pick a date?</p>
-            <p className="mt-1 text-sm text-white/70">{content.attemptsLine || "Live class. Official courseware. Exam attempts are in the price."}</p>
+            <p className="text-lg font-semibold">{rtePublicClosed ? "Want a private RTE class?" : "Ready to pick a date?"}</p>
+            <p className="mt-1 text-sm text-white/70">{rtePublicClosed ? "Contact us and we will set up dates, pricing, and registration." : content.attemptsLine || "Live class. Official courseware. Exam attempts are in the price."}</p>
           </div>
-          <a href="#dates" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#F5B942] px-5 text-sm font-semibold text-[#111111] hover:bg-[#e0a82e]">
-            View schedules
-          </a>
+          {rtePublicClosed ? (
+            <Link href="/contact?course=release-train-engineer" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#F5B942] px-5 text-sm font-semibold text-[#111111] hover:bg-[#e0a82e]">
+              Contact us
+            </Link>
+          ) : (
+            <a href="#dates" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#F5B942] px-5 text-sm font-semibold text-[#111111] hover:bg-[#e0a82e]">
+              View schedules
+            </a>
+          )}
         </div>
       </section>
 
@@ -1412,14 +1460,18 @@ export default function PopmStorefront({
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-[#111111]">
-              {picked ? formatDateRange(picked.start_date, picked.end_date, picked.timezone) : "Pick a class date"}
+              {rtePublicClosed ? "Private class" : picked ? formatDateRange(picked.start_date, picked.end_date, picked.timezone) : "Pick a class date"}
             </p>
             <p className="text-sm text-[#111111]">
               ${codeOn && codePrice != null ? money(countPrice ?? codePrice) : price ? money(price) : "—"}
               {codeOn ? <span className="ml-2 text-[12px] font-semibold text-[#B8860B]">with code</span> : null}
             </p>
           </div>
-          {picked ? (
+          {rtePublicClosed ? (
+            <Link href="/contact?course=release-train-engineer" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#111111] px-4 text-sm font-bold text-white">
+              Contact us
+            </Link>
+          ) : picked ? (
             <EnrollNowLink
               courseSlug={content.slug}
               scheduleId={picked.id}
