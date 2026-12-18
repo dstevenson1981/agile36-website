@@ -13,6 +13,8 @@ type PanelTab = "profile" | "testimonials";
 /** Expanded trainer panel with tabs (profile + testimonials) for schedule Learn More. */
 export default function ScheduleInstructorPanel({ profile }: Props) {
   const [activeTab, setActiveTab] = useState<PanelTab>("profile");
+  const showTestimonials = profile.testimonials.length > 0;
+  const tab = showTestimonials ? activeTab : "profile";
 
   return (
     <div className="border-t border-gray-200 bg-[#fafbfc] px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
@@ -26,18 +28,20 @@ export default function ScheduleInstructorPanel({ profile }: Props) {
         >
           Trainer profile
         </TabButton>
-        <TabButton
-          id="instructor-tab-testimonials"
-          active={activeTab === "testimonials"}
-          onClick={() => setActiveTab("testimonials")}
-          controls="instructor-panel-testimonials"
-        >
-          Testimonials
-        </TabButton>
+        {showTestimonials ? (
+          <TabButton
+            id="instructor-tab-testimonials"
+            active={tab === "testimonials"}
+            onClick={() => setActiveTab("testimonials")}
+            controls="instructor-panel-testimonials"
+          >
+            Testimonials
+          </TabButton>
+        ) : null}
       </div>
 
       <div className="mt-4 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 lg:p-7">
-        {activeTab === "profile" ? (
+        {tab === "profile" ? (
           <div
             id="instructor-panel-profile"
             role="tabpanel"

@@ -7,6 +7,7 @@ import {
   SCHEMA_INSTRUCTOR_JOE_PUOCI_ID,
   SCHEMA_INSTRUCTOR_MARCUS_BALL_ID,
   SCHEMA_INSTRUCTOR_PERSON_NODES,
+  SCHEMA_INSTRUCTOR_VICTOR_ADETIBA_ID,
   SCHEMA_ORGANIZATION_ID,
   SCHEMA_VIRTUAL_CLASS_SCHEDULE,
 } from "@/app/lib/schema-site";
@@ -80,6 +81,9 @@ function resolveInstructor(
   }
   if (lower.includes("puoci")) {
     return { refId: SCHEMA_INSTRUCTOR_JOE_PUOCI_ID, name: "Joe Puoci" };
+  }
+  if (lower.includes("adetiba")) {
+    return { refId: SCHEMA_INSTRUCTOR_VICTOR_ADETIBA_ID, name: "Victor Adetiba" };
   }
   return { refId: null, name: t };
 }

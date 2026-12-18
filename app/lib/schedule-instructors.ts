@@ -178,6 +178,21 @@ const SCHEDULE_INSTRUCTOR_PROFILES: Record<string, ScheduleInstructorProfile> = 
       },
     ],
   },
+
+  "victor adetiba": {
+    name: "Victor Adetiba",
+    title:
+      "Enterprise Agile Coach, SAFe Practice Consultant-Trainer & Technology Leadership Instructor",
+    image: "/victor.jpg",
+    bio: [
+      "Victor Adetiba is an accomplished Enterprise Agile Coach, SAFe Practice Consultant-Trainer (SPCT), Project Management Professional (PMP), and technology executive with extensive experience in enterprise Agile transformation, organizational change management, business agility, product delivery, and professional development.",
+      "Throughout his career, Victor has worked with some of the world's most recognized organizations, including Microsoft, Toyota, Nike, Walmart Global Tech, Sam’s Club, and AAA – The Auto Club Group. His training experience also extends to the United States federal government, having delivered training for the U.S. Department of the Treasury’s Bureau of Engraving and Printing (BEP).",
+      "Victor holds numerous industry-recognized certifications from Scaled Agile, Scrum Alliance, Scrum.org, ICAgile, the Project Management Institute, Microsoft, and Amazon Web Services. His credentials span enterprise agility, project management, product ownership, Agile coaching, team facilitation, organizational leadership, cloud computing, and artificial intelligence.",
+      "His instructional approach combines enterprise-level experience with practical, hands-on learning, interactive simulations, and real-world case studies. He specializes in helping executives, technology leaders, engineering teams, Scrum Masters, Product Owners, and project, product, and program management professionals develop the competencies necessary to improve organizational performance, deliver business value, and successfully navigate complex enterprise transformations.",
+    ],
+    clients: [],
+    testimonials: [],
+  },
 };
 
 export function getScheduleInstructorProfile(
@@ -193,5 +208,6 @@ export function getFeaturedScheduleInstructorProfiles(): ScheduleInstructorProfi
     SCHEDULE_INSTRUCTOR_PROFILES["marcus ball"],
     SCHEDULE_INSTRUCTOR_PROFILES["joe puoci"],
     SCHEDULE_INSTRUCTOR_PROFILES["martina svoboda"],
+    SCHEDULE_INSTRUCTOR_PROFILES["victor adetiba"],
   ].filter((profile): profile is ScheduleInstructorProfile => Boolean(profile));
 }

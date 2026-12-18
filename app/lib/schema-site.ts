@@ -36,6 +36,8 @@ export const SCHEMA_INSTRUCTOR_DEADRA_STEVENSON_ID =
   "https://www.agile36.com/#instructor-deadra-stevenson" as const;
 export const SCHEMA_INSTRUCTOR_JOE_PUOCI_ID =
   "https://www.agile36.com/#instructor-joe-puoci" as const;
+export const SCHEMA_INSTRUCTOR_VICTOR_ADETIBA_ID =
+  "https://www.agile36.com/#instructor-victor-adetiba" as const;
 
 export const SCHEMA_INSTRUCTOR_PERSON_NODES: Record<
   string,
@@ -65,5 +67,14 @@ export const SCHEMA_INSTRUCTOR_PERSON_NODES: Record<
     jobTitle: "SAFe Program Consultant (SPC)",
     worksFor: { "@id": SCHEMA_ORGANIZATION_ID },
     image: "https://www.agile36.com/Joe.jpeg",
+  },
+  [SCHEMA_INSTRUCTOR_VICTOR_ADETIBA_ID]: {
+    "@type": "Person",
+    "@id": SCHEMA_INSTRUCTOR_VICTOR_ADETIBA_ID,
+    name: "Victor Adetiba",
+    jobTitle:
+      "Enterprise Agile Coach, SAFe Practice Consultant-Trainer & Technology Leadership Instructor",
+    worksFor: { "@id": SCHEMA_ORGANIZATION_ID },
+    image: "https://www.agile36.com/victor.jpg",
   },
 };

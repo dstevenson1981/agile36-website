@@ -47,6 +47,15 @@ const INSTRUCTORS = [
     description:
       "Joe Puoci is a SAFe Program Consultant (SPC) and enterprise trainer with Agile36, delivering live virtual SAFe certification courses across the portfolio. He focuses on practical application of the Scaled Agile Framework so teams and leaders can improve flow, alignment, and delivery outcomes.\n\nAbout Joe\n\nJoe brings hands-on experience guiding organizations through SAFe adoption, team-level execution, and program-level planning. His training emphasizes real-world scenarios, clear facilitation, and skills learners can apply immediately after class.\n\nWhy Train With Joe\n\nLearners work with an SPC who combines deep framework knowledge with a straightforward, outcome-oriented teaching style—helping you prepare for certification and for the day-to-day work of operating in a SAFe environment.",
   },
+  {
+    name: "Victor Adetiba",
+    title: "Enterprise Agile Coach",
+    subtitle: "SAFe Practice Consultant-Trainer & Technology Leadership Instructor",
+    image: "/victor.jpg",
+    experience: "",
+    description:
+      "Victor Adetiba is an accomplished Enterprise Agile Coach, SAFe Practice Consultant-Trainer (SPCT), Project Management Professional (PMP), and technology executive with extensive experience in enterprise Agile transformation, organizational change management, business agility, product delivery, and professional development.\n\nThroughout his career, Victor has worked with some of the world's most recognized organizations, including Microsoft, Toyota, Nike, Walmart Global Tech, Sam’s Club, and AAA – The Auto Club Group. His training experience also extends to the United States federal government, having delivered training for the U.S. Department of the Treasury’s Bureau of Engraving and Printing (BEP).\n\nVictor holds numerous industry-recognized certifications from Scaled Agile, Scrum Alliance, Scrum.org, ICAgile, the Project Management Institute, Microsoft, and Amazon Web Services. His credentials span enterprise agility, project management, product ownership, Agile coaching, team facilitation, organizational leadership, cloud computing, and artificial intelligence.\n\nHis instructional approach combines enterprise-level experience with practical, hands-on learning, interactive simulations, and real-world case studies. He specializes in helping executives, technology leaders, engineering teams, Scrum Masters, Product Owners, and project, product, and program management professionals develop the competencies necessary to improve organizational performance, deliver business value, and successfully navigate complex enterprise transformations.",
+  },
 ];
 
 const FAQS = [
@@ -703,7 +712,7 @@ export function HomeExperienceBody({
             title="Learn from coaches, not content"
             copy="The same consultants who lead Fortune 500 transformations teach every Agile36 cohort."
           />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {INSTRUCTORS.map((person, i) => {
               const isExpanded = expandedInstructor === i;
               return (
@@ -745,7 +754,7 @@ export function HomeExperienceBody({
                 </div>
                 <div className="mt-auto flex items-center justify-between border-t border-[#111111]/10 pt-4">
                   <span className="text-xs font-medium text-[#64748b]">
-                    {person.experience} experience
+                    {person.experience ? `${person.experience} experience` : "SAFe Practice Consultant-Trainer"}
                   </span>
                   {person.linkedin && (
                     <a

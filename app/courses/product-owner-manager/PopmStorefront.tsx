@@ -540,7 +540,7 @@ export default function PopmStorefront({
   const listPrice = COURSE_HERO_SCHEDULE_LIST_USD[content.slug];
   const price = picked?.price || (listPrice ? String(listPrice.current) : "");
   const original = picked?.original_price || (listPrice ? String(listPrice.original) : "");
-  const instructors = useMemo(() => getFeaturedScheduleInstructorProfiles().slice(0, 4), []);
+  const instructors = useMemo(() => getFeaturedScheduleInstructorProfiles(), []);
   const faqGroups = [
     ["courses", "Course"],
     ["exam", "Exam"],
