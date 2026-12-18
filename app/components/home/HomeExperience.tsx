@@ -724,16 +724,16 @@ export function HomeExperienceBody({
             title="Learn from coaches, not content"
             copy="The same consultants who lead Fortune 500 transformations teach every Agile36 cohort."
           />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3">
             {INSTRUCTORS.map((person, i) => {
               const isExpanded = expandedInstructor === i;
               return (
               <div
                 key={person.name}
                 data-reveal
-                className="group flex flex-col rounded-2xl liquid-glass p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#111111]/25 hover:bg-[#111111]/[0.06]"
+                className="group flex flex-col rounded-2xl liquid-glass p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#111111]/25 hover:bg-[#111111]/[0.06] lg:p-4"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
                   <Image
                     src={person.image}
                     alt={person.name}
@@ -742,7 +742,7 @@ export function HomeExperienceBody({
                     className="h-16 w-16 shrink-0 rounded-full border border-[#111111]/15 object-cover object-top"
                   />
                   <div className="min-w-0">
-                    <h3 className="text-lg font-medium text-[#111111]">{person.name}</h3>
+                    <h3 className="text-lg font-medium text-[#111111] lg:text-base">{person.name}</h3>
                     <p className="text-sm font-medium text-[#B8860B]">{person.title}</p>
                   </div>
                 </div>
