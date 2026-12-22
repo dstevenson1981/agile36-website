@@ -79,7 +79,7 @@ export default async function AIAgentBuilderLayout({
       timeRequired: "PT8H",
       courseCode: "AI-Agents",
       coursePrerequisites:
-        "No prerequisites. Designed for professionals without a software development background.",
+        "A paid Claude subscription and a paid Grok subscription are required. Designed for professionals without a software development background.",
       educationalCredentialAwarded: "No-Code AI Agents & Automation™ Certification",
       aggregateRating: {
         ratingValue: 4.9,

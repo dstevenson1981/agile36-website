@@ -77,7 +77,7 @@ export default async function CertifiedGenAIPractitionerLayout({
       timeRequired: "PT4H",
       courseCode: "GenAI-P",
       coursePrerequisites:
-        "No prerequisites required. Basic computer literacy recommended.",
+        "A paid Claude subscription is required. Basic computer literacy recommended.",
       educationalCredentialAwarded: "Certified GenAI Practitioner™",
       aggregateRating: {
         ratingValue: 4.9,

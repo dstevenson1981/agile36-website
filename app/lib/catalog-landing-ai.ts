@@ -1264,7 +1264,7 @@ export const AI_CAREER: Record<
 
 export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["examDetails"]>> = {
   "ai-agent-builder": {
-    prerequisites: "There are no formal prerequisites. No programming background is required. Bring a real business process you would like to automate.",
+    prerequisites: "A paid Claude subscription and a paid Grok subscription are required. No programming background is required. Bring a real business process you would like to automate.",
     format: [
       { highlight: "No-Code AI Agents™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
@@ -1272,7 +1272,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     ],
   },
   "ai-workflow-automation": {
-    prerequisites: "There are no formal prerequisites. No traditional programming experience is required. Bring a repetitive process you would like to automate.",
+    prerequisites: "A paid Claude subscription is required. No traditional programming experience is required. Bring a repetitive process you would like to automate.",
     format: [
       { highlight: "AI Workflow Automation™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
@@ -1280,7 +1280,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     ],
   },
   "ai-app-builder": {
-    prerequisites: "There are no formal prerequisites. No coding experience is required. Bring a real business problem you would like to solve with an application.",
+    prerequisites: "A paid Claude subscription is required. No coding experience is required. Bring a real business problem you would like to solve with an application.",
     format: [
       { highlight: "No-Code AI App Builder™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
@@ -1288,7 +1288,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     ],
   },
   "certified-ai-product-manager": {
-    prerequisites: "There are no formal prerequisites. No engineering background is required. Bring a product idea you would genuinely like to exist.",
+    prerequisites: "A paid Claude subscription is required. No engineering background is required. Bring a product idea you would genuinely like to exist.",
     format: [
       { highlight: "Certified AI Product Manager™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
@@ -1296,7 +1296,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     ],
   },
   "certified-genai-practitioner": {
-    prerequisites: "There are no formal prerequisites. No prior AI experience is assumed.",
+    prerequisites: "A paid Claude subscription is required. No prior AI experience is assumed.",
     format: [
       { highlight: "Certified GenAI Practitioner™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },
@@ -1304,7 +1304,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     ],
   },
   "executive-genai-leadership": {
-    prerequisites: "There are no formal prerequisites. Built for senior leaders. No technical AI background is assumed.",
+    prerequisites: "A paid Claude subscription is required. Built for senior leaders. No technical AI background is assumed.",
     format: [
       { highlight: "Executive GenAI Leadership™ certification", after: " issued through Accredible" },
       { highlight: "Capstone, no timed exam", after: ". A strategy for your organization" },
@@ -1312,7 +1312,7 @@ export const AI_EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["
     ],
   },
   "generative-ai-project-managers": {
-    prerequisites: "There are no formal prerequisites. Project management experience helps. No prior AI experience is assumed.",
+    prerequisites: "A paid Claude subscription is required. Project management experience helps. No prior AI experience is assumed.",
     format: [
       { highlight: "Generative AI for Project Managers™ certification", after: " issued through Accredible" },
       { highlight: "No exam", after: ". Complete the live class" },

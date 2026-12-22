@@ -77,7 +77,7 @@ export default async function ExecutiveGenAILeadershipLayout({
       defaultCurrency: "USD",
       timeRequired: "P1D",
       courseCode: "EGL",
-      coursePrerequisites: "Executive, VP, or senior leadership role recommended",
+      coursePrerequisites: "A paid Claude subscription is required. Executive, VP, or senior leadership role recommended",
       educationalCredentialAwarded: "Executive GenAI Leadership™ Certification",
       aggregateRating: {
         ratingValue: 4.9,

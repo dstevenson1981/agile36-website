@@ -80,7 +80,7 @@ export default async function AIDrivenScrumMasterLayout({
       timeRequired: "P2D",
       courseCode: "AI-SM",
       coursePrerequisites:
-        "Scrum Master experience or Agile facilitation background recommended",
+        "A paid Claude subscription is required. Scrum Master experience or Agile facilitation background recommended",
       educationalCredentialAwarded: "AI-Driven Scrum Master™ Certification",
       aggregateRating: {
         ratingValue: 4.9,

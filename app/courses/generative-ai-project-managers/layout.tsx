@@ -78,7 +78,7 @@ export default async function GenerativeAIProjectManagersLayout({
       defaultCurrency: "USD",
       timeRequired: "P2D",
       courseCode: "GAI-PM",
-      coursePrerequisites: "Project management experience recommended",
+      coursePrerequisites: "A paid Claude subscription is required. Project management experience recommended",
       educationalCredentialAwarded:
         "Generative AI for Project Managers Certification",
       aggregateRating: {

@@ -76,7 +76,7 @@ export default async function CertifiedAIProductManagerLayout({
       timeRequired: "P2D",
       courseCode: "AI-PM",
       coursePrerequisites:
-        "Product management or product owner experience recommended. No coding required.",
+        "A paid Claude subscription is required. Product management or product owner experience recommended. No coding required.",
       educationalCredentialAwarded: "Certified AI Product Manager™",
       aggregateRating: {
         ratingValue: 4.9,

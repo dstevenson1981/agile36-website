@@ -73,7 +73,7 @@ export default async function AIAppBuilderLayout({
       defaultCurrency: "USD",
       timeRequired: "PT8H",
       courseCode: "AI-App-Builder",
-      coursePrerequisites: "No coding experience is required.",
+      coursePrerequisites: "A paid Claude subscription is required. No coding experience is required.",
       educationalCredentialAwarded: "No-Code AI App Builder™ Certification",
     },
     scheduleResult

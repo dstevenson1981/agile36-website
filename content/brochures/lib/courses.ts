@@ -1118,7 +1118,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       assessment: "Working agents, no exam",
     },
     prerequisites: [
-      "None. No programming background is required.",
+      "A paid Claude subscription and a paid Grok subscription are required. No programming background is required.",
       "Bring a real business process you would like to automate.",
       "A laptop and a willingness to build in the session.",
     ],
@@ -1214,7 +1214,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       assessment: "Working workflow, no exam",
     },
     prerequisites: [
-      "None. No traditional programming experience is required.",
+      "A paid Claude subscription is required. No traditional programming experience is required.",
       "Bring a repetitive business process you would like to automate.",
       "A laptop and a willingness to build in the session.",
     ],
@@ -1310,7 +1310,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       assessment: "Working app, no exam",
     },
     prerequisites: [
-      "None. No coding experience is required.",
+      "A paid Claude subscription is required. No coding experience is required.",
       "Bring a real business problem you would like to solve with an application.",
       "A laptop and a willingness to build in the session.",
     ],
@@ -1413,7 +1413,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       assessment: "No exam",
     },
     prerequisites: [
-      "None. The course is open to all attendees.",
+      "A paid Claude subscription is required. The course is open to all attendees.",
       "Project management experience helps you apply it faster.",
       "No prior AI experience is assumed.",
     ],
@@ -1526,7 +1526,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       assessment: "Certification exam",
     },
     prerequisites: [
-      "None. No engineering background is required.",
+      "A paid Claude subscription is required. No engineering background is required.",
       "Bring a product idea you would genuinely like to exist.",
       "A laptop — you will be building on it.",
     ],
@@ -1629,7 +1629,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       assessment: "Capstone, no exam",
     },
     prerequisites: [
-      "None. Built for senior leaders, not technologists.",
+      "A paid Claude subscription is required. Built for senior leaders, not technologists.",
       "No technical AI background is assumed.",
       "Most valuable if your organization has pilots but no strategy.",
     ],
@@ -1735,7 +1735,7 @@ export const BROCHURE_COURSES: Record<string, BrochureCourse> = {
       assessment: "No exam",
     },
     prerequisites: [
-      "None, though this assumes you already work as a Scrum Master.",
+      "A paid Claude subscription is required. This class assumes you already work as a Scrum Master.",
       "Existing Scrum or SAFe experience makes it land faster.",
       "No prior AI experience is assumed.",
     ],

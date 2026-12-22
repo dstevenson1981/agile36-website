@@ -3113,7 +3113,7 @@ const aiDrivenScrumMaster: CatalogLandingContent = {
       },
       {
         q: "What are the prerequisites?",
-        a: "There are no formal prerequisites. Scrum Master or Agile facilitation experience helps. No prior AI experience is assumed.",
+        a: "A paid Claude subscription is required. Scrum Master or Agile facilitation experience helps. No prior AI experience is assumed.",
       },
       {
         q: "How long is the course?",
@@ -3417,7 +3417,7 @@ const EXAM_DETAILS: Record<string, NonNullable<CatalogLandingContent["examDetail
   },
   "ai-driven-scrum-master": {
     prerequisites:
-      "There are no formal prerequisites. Scrum Master or Agile facilitation experience helps. No prior AI experience is assumed.",
+      "A paid Claude subscription is required. Scrum Master or Agile facilitation experience helps. No prior AI experience is assumed.",
     format: [
       {
         highlight: "AI-Driven Scrum Master™ certification",

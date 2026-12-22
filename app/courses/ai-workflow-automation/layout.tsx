@@ -73,7 +73,7 @@ export default async function AIWorkflowAutomationLayout({
       defaultCurrency: "USD",
       timeRequired: "PT8H",
       courseCode: "AI-Workflow",
-      coursePrerequisites: "No traditional programming experience is required.",
+      coursePrerequisites: "A paid Claude subscription is required. No traditional programming experience is required.",
       educationalCredentialAwarded: "AI Workflow Automation™ Certification",
     },
     scheduleResult
